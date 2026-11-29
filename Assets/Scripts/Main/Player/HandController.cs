@@ -6,7 +6,6 @@ public class HandController : MonoBehaviour
 {
     public Vector3 DefaultModelPosition {  get; private set; }
     public Transform ModelTransform => _modelTransform;
-    public bool CanInteract => !IsTotalBusy && _canInteract;
     public Quaternion DefaultRotation => _defaultRotation;
     public bool IsBusy => _currentItemObject;
     public bool IsEffortOrObjectBusy => _currentObject;
@@ -27,7 +26,6 @@ public class HandController : MonoBehaviour
     [SerializeField] private AudioClip _swingSound;
     [SerializeField] private AudioClip _hideSound;
     private InUpdateFollower _inUpdateFollower;
-    private bool _canInteract;
 
     private CameraHandler _handler;
     private PhysicObject _currentObject;
@@ -123,8 +121,6 @@ public class HandController : MonoBehaviour
     }
     private void OuterUpdate()
     {
-        _canInteract = Physics.Raycast(_handler.Position, _handler.GetDirection(), out var hit, _handDistance)
-            && ((hit.transform.TryGetComponent<ISelectable>(out var sel) && sel.CanSelect()) || hit.transform.TryGetComponent<IInteractable>(out _));
     }
 
     private void SetupOuter(InputHandler inputHandler)
@@ -174,6 +170,16 @@ public class HandController : MonoBehaviour
             if (TryGetNPC(hit)) return;
             if (TryGetItemObject(hit)) return;
             if (TryGetPhysicObject(hit)) return;
+
+            TryInteract(hit);
+        }
+    }
+
+    private void TryInteract(RaycastHit hit)
+    {
+        if(hit.transform.TryGetComponent<IInteractable>(out var interactable))
+        {
+            interactable.OnInteract();
         }
     }
 

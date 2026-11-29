@@ -11,4 +11,5 @@ public class InitData
     public List<DialogueNodeGroup> Dialogues = new();
     public PlayerData Player = new();
     public Vector3 PlayerStartPosition;
+    public List<Recipe> UnlockedRecipes = new();
 }

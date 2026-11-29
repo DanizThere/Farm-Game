@@ -111,6 +111,11 @@ public class Inventory : MonoBehaviour
         return _slots[index];
     }
 
+    public List<InventorySlot> GetSlots()
+    {
+        return _slots;
+    }
+
     public InventoryHandSlot GetHandSlot(string hand)
     {
         return _handSlots.FirstOrDefault(x => x.Hand == hand);

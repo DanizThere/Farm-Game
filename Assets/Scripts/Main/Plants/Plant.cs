@@ -122,6 +122,12 @@ public class Plant : NPC
         OnExcavation += HandleExcavation;
     }
 
+    public override void StartDialogue(Vector3 position)
+    {
+        _sensor.DialogueHandler.RotateToAnother(position);
+        _sensor.DialogueHandler.StartDialogueWithOptions(_currentConfig.Options);
+    }
+
     public void SearchDirt()
     {
         if (_dirt == null)
@@ -218,7 +224,7 @@ public class Plant : NPC
     {
         _currentScale = Vector3.one;
         var index = _stageConfigs.IndexOf(_currentConfig) + 1;
-        if (index >= _stageConfigs.Count - 1)
+        if (index >= _stageConfigs.Count)
         {
             OnDeath?.Invoke();
         }

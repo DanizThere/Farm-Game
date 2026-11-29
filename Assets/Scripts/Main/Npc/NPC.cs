@@ -44,7 +44,7 @@ public class NPC : MonoBehaviour
         NPCUpdate();
     }
 
-    public void StartDialogue(Vector3 position)
+    public virtual void StartDialogue(Vector3 position)
     {
         _sensor.DialogueHandler.StartDialogue();
         _sensor.DialogueHandler.RotateToAnother(position);

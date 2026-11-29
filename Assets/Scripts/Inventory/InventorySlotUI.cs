@@ -1,3 +1,4 @@
+using Assets.Scripts.Extenisions;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -12,18 +13,20 @@ public class InventorySlotUI : View, ISelectable, IBeginDragHandler, IEndDragHan
     [SerializeField] private Image iconImage;
     [SerializeField] private CanvasGroup _canvasGroup;
     private RectTransform _imageRect;
+    private RectTransform _container;
 
     private Inventory _inventory;
     private int _slotIndex;
 
     private Color _originalColor;
 
-    public virtual void Initialize(Inventory inventory, int index)
+    public virtual void Initialize(Inventory inventory, int index, RectTransform container)
     {
         _inventory = inventory;
         _slotIndex = index;
         _originalColor = iconImage.color;
         _imageRect = iconImage.GetComponent<RectTransform>();
+        _container = container;
 
         UpdateSlot();
     }
@@ -32,13 +35,16 @@ public class InventorySlotUI : View, ISelectable, IBeginDragHandler, IEndDragHan
     {
         var slot = _inventory.GetSlot(_slotIndex);
 
-        var screenPoint = slot.Position;
+        var local = VectorExtension.NormalizedPointToScreen(_container, slot.Position, null);
+        var rect = transform as RectTransform;
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _imageRect.parent as RectTransform, screenPoint,
-                null, out var local))
+            _container, local,
+            null, out var localPointer))
         {
-            _imageRect.anchoredPosition = local;
+            rect.anchoredPosition = localPointer;
         }
+        //rect.anchoredPosition = local;
+
 
         if (slot.IsEmpty)
         {
@@ -76,12 +82,13 @@ public class InventorySlotUI : View, ISelectable, IBeginDragHandler, IEndDragHan
     {
         _canvasGroup.alpha = .6f;
         _canvasGroup.blocksRaycasts = false;
+        var rect = transform as RectTransform;
 
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            _imageRect.parent as RectTransform, eventData.position,
+            _container, eventData.position,
             eventData.pressEventCamera, out var localPointer))
         {
-            _imageRect.anchoredPosition = localPointer;
+            rect.anchoredPosition = localPointer;
         }
     }
 
@@ -93,11 +100,15 @@ public class InventorySlotUI : View, ISelectable, IBeginDragHandler, IEndDragHan
 
     public void OnDrag(PointerEventData eventData)
     {
+        var rect = transform as RectTransform;
+
+        rect.anchoredPosition = eventData.position;
+
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            _imageRect.parent as RectTransform, eventData.position,
+            _container, eventData.position,
             eventData.pressEventCamera, out var localPointer))
         {
-            _imageRect.anchoredPosition = localPointer;
+            rect.anchoredPosition = localPointer;
         }
     }
 

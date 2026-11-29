@@ -7,6 +7,41 @@ namespace Assets.Scripts.Extenisions
 {
     public static class VectorExtension
     {
+        public static bool GetNormalizedPointInRect(
+        RectTransform targetRect,
+        Vector2 screenPoint,
+        Camera cam,
+        out Vector2 normalizedPoint)
+        {
+            normalizedPoint = Vector2.zero;
+
+            // 1. Преобразование экранных координат в локальные координаты RectTransform
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                    targetRect, screenPoint, cam, out Vector2 localPoint))
+            {
+                return false;
+            }
+
+            // 2. Преобразование локальных координат в нормализованные координаты [0,1]
+            normalizedPoint = Rect.PointToNormalized(targetRect.rect, localPoint);
+            return true;
+        }
+
+        public static Vector2 NormalizedPointToScreen(
+            RectTransform targetRect,
+            Vector2 normalized01,
+            Camera cam)
+        {
+            // 1. Нормализованные координаты [0,1] -> локальные координаты внутри Rect
+            Vector2 localPoint = Rect.NormalizedToPoint(targetRect.rect, normalized01);
+
+            // 2. Локальные координаты -> мировые координаты -> экранные координаты
+            Vector3 worldPoint = targetRect.TransformPoint(localPoint);
+            Vector2 screenPoint = RectTransformUtility.WorldToScreenPoint(cam, worldPoint);
+
+            return screenPoint;
+        }
+
         public static Vector2Serialize ToSerializable(this Vector2 vector)
         {
             var ser = new Vector2Serialize

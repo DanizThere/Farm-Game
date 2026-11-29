@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.AI.Navigation.LowLevel;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -57,6 +58,23 @@ public class DialogueHandler : SLMonoBehaviour
         {
             _cameraHandler.LookAt(_lookTarget.position + _cameraRotateOffset);
         }
+    }
+
+    public void StartDialogueWithOptions(DialogueOption[] options)
+    {
+        var start = GetNode(NodeType.Start);
+        if (start == null)
+        {
+            print("no start node");
+            return;
+        }
+
+        var instance = Instantiate(start);
+        instance.Options.AddRange(options);
+        instance.Options.AddRange(_options);
+        instance.Options.Reverse();
+
+        _dialogueSystem.StartDialogue(instance);
     }
 
     public DialogueNodeGroup GetNode(NodeType type)

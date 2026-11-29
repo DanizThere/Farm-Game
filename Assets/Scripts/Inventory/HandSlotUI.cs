@@ -11,12 +11,14 @@ public class HandSlotUI : View, IBeginDragHandler, IEndDragHandler, IDragHandler
     private Inventory _inventory;
     private Canvas _canvas;
     private RectTransform _imageRect;
+    private Vector2 _defaultPos;
 
     private HandSlot _hand;
 
     private void Start()
     {
         _imageRect = _image.GetComponent<RectTransform>();
+        _defaultPos = _image.rectTransform.anchoredPosition;
         _canvas = ServiceLocator.Instance.GetService<ViewController>().Canvas2D;
     }
 
@@ -55,6 +57,8 @@ public class HandSlotUI : View, IBeginDragHandler, IEndDragHandler, IDragHandler
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        UpdateSlot();
+
         if (IsSlotNotExist()) return;
         _canvasGroup.alpha = 1f;
         _canvasGroup.blocksRaycasts = true;
@@ -84,15 +88,16 @@ public class HandSlotUI : View, IBeginDragHandler, IEndDragHandler, IDragHandler
             {
                 var slot = slotUI.GetSlot();
 
-                if (slotUI._hand != _hand && slotUI.IsSlotNotExist())
+                if (slotUI != this && slot != null && IsSlotNotExist())
                 {
                     _inventory.AddItemToHandSlot(slot.Item, _hand.GetHand());
-                    _hand.ClearItem();
-
+                    _inventory.RemoveItemFromHand(slot.Hand);
+                    slotUI.ClearItem();
                     _hand.SetItemObject(slot.Item.Prefab.GetComponent<ItemObject>());
                 }
             }
         }
+
     }
 
     public void UpdateSlot()
@@ -107,6 +112,13 @@ public class HandSlotUI : View, IBeginDragHandler, IEndDragHandler, IDragHandler
         {
             _image.sprite = slot.Item.Icon;
         }
+
+        _image.rectTransform.anchoredPosition = _defaultPos;
+    }
+
+    private bool IsItemNotExist()
+    {
+        return GetSlot().Item;
     }
 
     private bool IsSlotNotExist()

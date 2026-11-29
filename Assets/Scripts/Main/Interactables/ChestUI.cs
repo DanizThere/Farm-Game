@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Assets.Scripts.Extenisions;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -43,7 +44,7 @@ public class ChestUI : View, IDropHandler
         for (int i = 0; i < _inventory.SlotsCount; i++)
         {
             var slot = Instantiate(invSlotUI, _panel.transform);
-            slot.Initialize(_inventory, i);
+            slot.Initialize(_inventory, i, _panel.transform as RectTransform);
             _slotsUI.Add(slot);
 
             slot.UpdateSlot();
@@ -64,26 +65,28 @@ public class ChestUI : View, IDropHandler
     {
         if (eventData.pointerDrag.TryGetComponent<InventorySlotUI>(out var ui))
         {
+            var normalized = VectorExtension.GetNormalizedPointInRect(_panel.transform as RectTransform, eventData.position, eventData.pressEventCamera, out var normalizedVector);
+
             var slotItem = ui.GetSlotByIndex();
             if (slotItem == null) return;
 
-            var point = ui.ScreenToLocal(_panel.transform as RectTransform, eventData.position, eventData.pressEventCamera);
+            //var point = ui.ScreenToLocal(_panel.transform as RectTransform, eventData.position, eventData.pressEventCamera);
 
             if (eventData.pointerDrag.TryGetComponent<HandSlotUI>(out var slot))
             {
                 var slotHandItem = slot.GetSlot();
                 if (slotItem == null) return;
-                if (_inventory.AddItem(slotHandItem.Item, eventData.position, slotHandItem.InstanceId))
+                if (_inventory.AddItem(slotHandItem.Item, normalizedVector, slotHandItem.InstanceId))
                     slot.ClearItem();
             }
             if (ui.InventorySource != _inventory)
             {
-                _inventory.AddItem(slotItem.Item, point, slotItem.InstanceId);
+                _inventory.AddItem(slotItem.Item, normalizedVector, slotItem.InstanceId);
                 ui.InventorySource.RemoveItem(ui.SlotIndex);
             }
             else
             {
-                slotItem.SetPosition(point);
+                slotItem.SetPosition(normalizedVector);
             }
 
             RefreshUI();
@@ -103,7 +106,7 @@ public class ChestUI : View, IDropHandler
         for (int i = 0; i < _inventory.SlotsCount; i++)
         {
             var slot = Instantiate(invSlotUI, _panel.transform);
-            slot.Initialize(_inventory, i);
+            slot.Initialize(_inventory, i, _panel.transform as RectTransform);
             _slotsUI.Add(slot);
 
             slot.UpdateSlot();

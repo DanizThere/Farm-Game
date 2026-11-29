@@ -1,3 +1,4 @@
+using Assets.Scripts.Extenisions;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -72,12 +73,14 @@ public class InventoryUI : View, IDropHandler
     {
         if (eventData.pointerDrag != null)
         {
+            var normalized = VectorExtension.GetNormalizedPointInRect(_panel.transform as RectTransform, eventData.position, eventData.pressEventCamera, out var normalizedVector);
 
             if (eventData.pointerDrag.TryGetComponent<HandSlotUI>(out var slot))
             {
                 var slotItem = slot.GetSlot();
                 if (slotItem == null) return;
-                if (_inventory.AddItem(slotItem.Item, eventData.position, slot.InstanceId))
+
+                if (_inventory.AddItem(slotItem.Item, normalizedVector, slot.InstanceId))
                     slot.ClearItem();
             }
 
@@ -86,16 +89,14 @@ public class InventoryUI : View, IDropHandler
                 var slotItem = ui.GetSlotByIndex();
                 if (slotItem == null) return;
 
-                var point = ui.ScreenToLocal(_panel.transform as RectTransform, eventData.position, eventData.pressEventCamera);
-
                 if (ui.InventorySource != _inventory)
                 {
-                    _inventory.AddItem(slotItem.Item, point, slotItem.InstanceId);
+                    _inventory.AddItem(slotItem.Item, normalizedVector, slotItem.InstanceId);
                     ui.InventorySource.RemoveItem(ui.SlotIndex);
                 }
                 else
                 {
-                    slotItem.SetPosition(point);
+                    slotItem.SetPosition(normalizedVector);
                 }
             }
         }
@@ -110,7 +111,7 @@ public class InventoryUI : View, IDropHandler
         for (int i = 0; i < _inventory.SlotsCount; i++)
         {
             var slot = Instantiate(invSlotUI, _panel.transform);
-            slot.Initialize(_inventory, i);
+            slot.Initialize(_inventory, i, _panel.transform as RectTransform);
             _slotsUI.Add(slot);
 
             slot.UpdateSlot();

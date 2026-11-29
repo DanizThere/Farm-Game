@@ -16,7 +16,11 @@
             //if(view is null) do pause
             //if(view is MenuView) do unpause
 
-            if (view != null) _viewController.ClearCurrentView();
+            if (view != null)
+            {
+                _viewController.ClearCurrentView();
+                ServiceLocator.Instance.GetService<GameStateMachine>().SetState<OuterWorldGameState>();
+            }
         };
     }
 }

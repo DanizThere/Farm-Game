@@ -114,6 +114,10 @@ MonoBehaviour:
     m_Localized: Night
     m_Metadata:
       m_Items: []
+  - m_Id: 1394040146149376
+    m_Localized: Craft
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

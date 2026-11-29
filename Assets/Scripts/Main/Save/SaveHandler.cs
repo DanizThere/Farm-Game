@@ -6,6 +6,7 @@ public class SaveHandler : MonoBehaviour
     private Inventory _playerInventory;
     private TimeManager _timeService;
     private GameDbContext _dbContext;
+    private RecipeService _recipeService;
     private JsonSaveService _saveService;
     [SerializeField] private InitData _initData;
     [SerializeField] private ItemObjectSave _items;
@@ -27,6 +28,7 @@ public class SaveHandler : MonoBehaviour
         _playerInventory = ServiceLocator.Instance.GetService<InventoryController>().Inventory;
         _timeService = ServiceLocator.Instance.GetService<TimeManager>();
         _dbContext = ServiceLocator.Instance.GetService<GameDbContext>();
+        _recipeService = ServiceLocator.Instance.GetService<RecipeService>();
         _saveService.OnLoaded += LoadData;
 
         if (_saveService.HasSave) _saveService.Load();
@@ -53,6 +55,7 @@ public class SaveHandler : MonoBehaviour
         _timeService.Load(data.Time);
         _player.Initialize(data.Player, data.PlayerPosition.ToVector());
         _items.Load(data.Objects);
+        _recipeService.AddUnlocked(data.UnlockedRecipes);
 
         _dbContext.AddNodes(data.Dialogues.Ids);
     }

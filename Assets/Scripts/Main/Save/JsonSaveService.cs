@@ -31,16 +31,16 @@ public class JsonSaveService : ISaveService
         Data = new GameData
         {
             Objects = data.Objects,
-            Inventory = new InventorySerializable 
-            { 
+            Inventory = new InventorySerializable
+            {
                 Slots = data.Inventory.Select(x => new InventoryItemSerialize
-                    {
-                        Durability = x.Durability,
-                        Id = x.Item.Id,
-                        InstanceId = x.Id,
-                        Position = x.Position.ToSerializable(),
-                        Weight = x.Item.Weight
-                    }).ToList() 
+                {
+                    Durability = x.Durability,
+                    Id = x.Item.Id,
+                    InstanceId = x.Id,
+                    Position = x.Position.ToSerializable(),
+                    Weight = x.Item.Weight
+                }).ToList()
             },
             Time = new TimeSerialize
             {
@@ -53,7 +53,8 @@ public class JsonSaveService : ISaveService
             },
             Dialogues = new DialogueSerialize { Ids = data.Dialogues.Select(x => x.Id).ToList() },
             Player = data.Player,
-            PlayerPosition = data.PlayerStartPosition.ToSerializable()
+            PlayerPosition = data.PlayerStartPosition.ToSerializable(),
+            UnlockedRecipes = data.UnlockedRecipes.Select(x => x.Id).ToList()
         };
 
         OnLoaded?.Invoke(Data);
@@ -130,6 +131,7 @@ public class JsonSaveService : ISaveService
             data.Objects ??= new List<SaveObject>();
             data.Player ??= new PlayerData();
             data.Dialogues ??= new DialogueSerialize();
+            data.UnlockedRecipes ??= new List<string>();
             return true;
         }
         catch (Exception e)
