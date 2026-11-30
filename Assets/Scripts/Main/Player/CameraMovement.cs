@@ -65,7 +65,7 @@ public class CameraMovement : MonoBehaviour, IService
 
     public void SetForwardLook()
     {
-        var lookAt = Quaternion.Euler(transform.forward);
+        var lookAt = Quaternion.LookRotation(transform.forward, Vector3.up);
         transform.rotation = lookAt;
         _body.rotation = lookAt;
     }
@@ -110,8 +110,15 @@ public class CameraMovement : MonoBehaviour, IService
     public void Move(Vector3 mousePosition)
     {
         var newPosition = new Vector2(mousePosition.z, mousePosition.y);
-        //if ((newPosition - _previousPosition).magnitude == 0f) return;
 
+        if (!_canMove)
+        {
+            _previousPosition = newPosition;
+            return;
+        }
+
+        if (_previousPosition == default)
+            _previousPosition = newPosition;
         var mouseX = mousePosition.z * Time.deltaTime * _mouseSensevity;
         var mouseY = mousePosition.x * Time.deltaTime * _mouseSensevity;
 

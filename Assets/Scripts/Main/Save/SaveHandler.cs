@@ -20,6 +20,11 @@ public class SaveHandler : MonoBehaviour
             SaveData();
     }
 
+    private void OnDestroy()
+    {
+        _saveService.OnLoaded -= LoadData;
+    }
+
     public void Initialize(PlayerInitializer player)
     {
         _player = player;
@@ -51,12 +56,16 @@ public class SaveHandler : MonoBehaviour
 
     private void LoadData(GameData data)
     {
-        _playerInventory.Load(data.Inventory);
-        _timeService.Load(data.Time);
         _player.Initialize(data.Player, data.PlayerPosition.ToVector());
         _items.Load(data.Objects);
         _recipeService.AddUnlocked(data.UnlockedRecipes);
+        _timeService.GetVolume();
 
+        var previousSceneExist = !string.IsNullOrEmpty(ServiceLocator.Instance.GetService<SceneService>().PreviousSceneName);
+        if (previousSceneExist) return;
+        
+        _timeService.Load(data.Time);
+        _playerInventory.Load(data.Inventory);
         _dbContext.AddNodes(data.Dialogues.Ids);
     }
 }

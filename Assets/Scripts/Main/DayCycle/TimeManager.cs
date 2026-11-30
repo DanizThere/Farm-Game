@@ -66,10 +66,12 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
     private TimeService _timeService;
 
     private float _timeScale = 1f;
-    private bool _set = true;
+    private bool _isTicking = true;
 
     private void Update()
     {
+        if (_timeService == null) return;
+
         UpdateTimeOfDay();
         RotateSun();
         UpdateLightSettings();
@@ -83,7 +85,7 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
     public void Setup(TimeSerialize timeSerialize = null)
     {
         var timeSettings = Instantiate(_timeSettings);
-        if(timeSerialize != null)
+        if (timeSerialize != null)
         {
             timeSettings.TimeMultiplier = timeSerialize.TimeMultiplier;
             timeSettings.SunsetHour = timeSerialize.SunsetHour;
@@ -94,12 +96,19 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
         }
 
         _timeService = new(timeSerialize == null ? _timeSettings : timeSettings);
-        _volume.profile.TryGet(out _colorAdjustments);
+        GetVolume();
+
+        OnChangeStage += () => SetUpdateTime(false);
     }
 
-    public void SetUpdateTime(bool set)
+    public void EnableTick()
     {
-        _set = set;
+        SetUpdateTime(true);
+    }
+
+    private void SetUpdateTime(bool set)
+    {
+        _isTicking = set;
     }
 
     public void SkipHours(float hours)
@@ -136,8 +145,8 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
 
     private void UpdateTimeOfDay()
     {
-        if (!_set) return;
-
+        if (!_isTicking) return;
+        print(_timeService);
         _timeService.UpdateTime(Time.deltaTime * _timeScale, false);
     }
 
@@ -167,5 +176,21 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
     public void Load(TimeSerialize timeSerialize)
     {
         Setup(timeSerialize);
+    }
+
+    public void GetVolume()
+    {
+        var allVolumes = FindObjectsByType<Volume>();
+
+        foreach (var vol in allVolumes)
+        {
+            if (vol.isGlobal)
+            {
+                _volume = vol;
+                break;
+            }
+        }
+        if (_volume != null)
+            _volume.profile.TryGet(out _colorAdjustments);
     }
 }

@@ -8,6 +8,8 @@ public class InventoryControllerBootstrap : Bootstraper
 
     public override void Inject(ServiceLocator serviceLocator)
     {
+        if (serviceLocator.ServiceExist(_controller)) return;
+
         var go = GameObject.Instantiate(_controller, serviceLocator.transform);
         serviceLocator.Add(go);
     }

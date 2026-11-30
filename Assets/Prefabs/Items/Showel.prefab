@@ -42,9 +42,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2398047455114084923}
   - component: {fileID: 1743943658853346034}
-  - component: {fileID: 828195531328046908}
   - component: {fileID: 2645204012436480342}
   - component: {fileID: -2115395051934588409}
+  - component: {fileID: 3550903882890782533}
   m_Layer: 0
   m_Name: Showel
   m_TagString: Untagged
@@ -86,7 +86,7 @@ MonoBehaviour:
   _throwForce: 5
   _rb: {fileID: 2645204012436480342}
   _colliders:
-  - {fileID: 828195531328046908}
+  - {fileID: 3550903882890782533}
   _item: {fileID: 11400000, guid: 8f77fb391ad349f46b60247c13fba029, type: 2}
   _audioSource: {fileID: 2323618335226113422}
   _onHitSound: {fileID: 8300000, guid: 934e873dab58ccb4491059e71bc7e6bf, type: 3}
@@ -97,27 +97,6 @@ MonoBehaviour:
   - {fileID: 5812020911736767592}
   _animator: {fileID: 9118344678998612114}
   _isDurable: 1
---- !u!65 &828195531328046908
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5212216278592356464}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.1560698, y: 1.07, z: 0.5453724}
-  m_Center: {x: -0.000029854476, y: 0.25, z: 0}
 --- !u!54 &2645204012436480342
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -157,7 +136,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer: {fileID: 5451763797303354813}
+  _renderer:
+  - {fileID: 5451763797303354813}
+--- !u!136 &3550903882890782533
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5212216278592356464}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.08
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.25, z: 0}
 --- !u!1 &5770574344717257789
 GameObject:
   m_ObjectHideFlags: 0
@@ -336,9 +339,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 77b8d29e80de3a24680baf85d9cd70c3, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 77b8d29e80de3a24680baf85d9cd70c3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c2f051572ab215844b39aa2ca00b1692, type: 2}
+    - target: {fileID: -7511558181221131132, guid: 77b8d29e80de3a24680baf85d9cd70c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0497fe24bc110f64a94a9e8729c401c6, type: 2}
     - target: {fileID: 919132149155446097, guid: 77b8d29e80de3a24680baf85d9cd70c3, type: 3}
       propertyPath: m_Name
       value: Showel
@@ -371,7 +382,7 @@ Animator:
   m_GameObject: {fileID: 5812020911736767592}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 348549c4dfeecc147aaebd2c28c1fa51, type: 2}
+  m_Controller: {fileID: 22100000, guid: 64c05a54270b5ab428d77492ab835fb4, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

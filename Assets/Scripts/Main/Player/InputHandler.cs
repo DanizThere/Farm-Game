@@ -56,6 +56,46 @@ public class InputHandler : MonoBehaviour, IService
         _lookDirection = Vector3.Lerp(_lookDirection, _rawLookDirection, Time.deltaTime * _playerSettings.LookSensevity);
     }
 
+    public void ClearAllSubscribers()
+    {
+        OnWatchEvent = delegate { };
+        OnWatchReleasedEvent = delegate { };
+
+        OnSprintEvent = delegate { };
+        OnSprintHoldedEvent = delegate { };
+        OnSprintReleasedEvent = delegate { };
+
+        OnDigitClickEvent = delegate { };
+        OnThrowEvent = delegate { };
+
+        OnEscapeEvent = delegate { };
+
+        OnNextClickEvent = delegate { };
+        OnBackClickEvent = delegate { };
+
+        OnInteractEvent = delegate { };
+
+        OnInventoryClickEvent = delegate { };
+
+        OnJumpEvent = delegate { };
+
+        OnClickEvent = delegate { };
+        OnClickHoldedEvent = delegate { };
+        OnClickReleased = delegate { };
+
+        OnRightClickEvent = delegate { };
+        OnRightClickHoldedEvent = delegate { };
+        OnRightClickReleased = delegate { };
+
+        OnRunClickEvent = delegate { };
+        OnRunClickReleasedEvent = delegate { };
+}
+
+    public void ResetLookDelta()
+    {
+        _lookDirection = Vector3.zero;
+    }
+
     public void OnWatch(InputAction.CallbackContext context)
     {
         if (context.started)

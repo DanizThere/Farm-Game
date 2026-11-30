@@ -8,6 +8,8 @@ public class ViewControllerBootstraper : Bootstraper
     [SerializeField] private ViewController _viewController;
     public override void Inject(ServiceLocator serviceLocator)
     {
+        if (serviceLocator.ServiceExist(_viewController)) return;
+
         var go = GameObject.Instantiate(_viewController, serviceLocator.transform);
         foreach(var view in _viewsPrefabs)
         {

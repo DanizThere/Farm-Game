@@ -36,10 +36,10 @@ public class Bucket : ToolItemObject
         _inventory?.ChangeItemWithDurability(_slotIndex, _volume);
     }
 
-    public override void HideItem()
+    public override void HideItem(System.Action callback)
     {
-        base.HideItem();
         _inventory.ChangeItemWithDurability(_slotIndex, _volume);
+        base.HideItem(callback);
     }
 
     public override void ShowItem()

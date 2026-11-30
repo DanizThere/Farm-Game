@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Hoe
+  m_Controller: {fileID: 9100000, guid: 348549c4dfeecc147aaebd2c28c1fa51, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 15c7234d5445994458e782a9b8da4f7b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 577d7146ae9134e46888dfe974c1fedb, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 25debc997575027438c539e31a341c27, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 53478be4b4e1f554c85572a6758d7022, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f6754ab37eb9fb4409705e4099b34e70, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0c80b46ed6b62084daae60f8219f10ca, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 7b7793312d6523041a9b09ff99b85aa1, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a02352d3d5813f048bd0adf417b6f889, type: 2}

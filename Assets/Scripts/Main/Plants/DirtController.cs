@@ -22,9 +22,9 @@ public class DirtController : MonoBehaviour
         }
         _dirt.Clear();
 
-        for(int i = 0; i < maxWidth; i++)
+        for(int i = -maxWidth; i < maxWidth; i++)
         {
-            for(int j = 0; j < maxLength; j++)
+            for(int j = -maxLength; j < maxLength; j++)
             {
                 var inArea = places.FirstOrDefault(x => x.CanDig(new Vector3(i, 0, j)));
                 if (!inArea) continue;

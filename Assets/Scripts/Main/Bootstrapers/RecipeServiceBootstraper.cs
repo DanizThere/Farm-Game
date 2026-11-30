@@ -9,6 +9,8 @@ public class RecipeServiceBootstrap : Bootstraper
     public override void Inject(ServiceLocator serviceLocator)
     {
         var service = new RecipeService(_recipes);
+        if (serviceLocator.ServiceExist(service)) return;
+
         ServiceLocator.Instance.Add(service);
     }
 }

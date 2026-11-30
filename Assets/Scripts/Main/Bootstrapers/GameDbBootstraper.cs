@@ -11,6 +11,9 @@ public class GameDbBootstraper : Bootstraper
     [SerializeField] private Item[] _items;
     public override void Inject(ServiceLocator serviceLocator)
     {
+        if (serviceLocator.ServiceExist(_context)) return;
+
+
         _context.DialogueNodes.AddRange(_nodes);
         _context.KeyItemObjectValue.AddRange(_itemObjects);
         _context.Items.AddRange(_items);

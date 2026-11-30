@@ -4,13 +4,12 @@ public class Blackboard : MonoBehaviour
 {
     private Player _player;
 
-    private void Start()
-    {
-        _player = FindAnyObjectByType<Player>();
-    }
-
     private void Update()
     {
+        if(_player == null)
+        {
+            _player = FindAnyObjectByType<Player>();
+        }
         transform.LookAt(_player.transform);
     }
 }

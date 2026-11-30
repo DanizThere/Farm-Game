@@ -43,6 +43,34 @@ public class HandController : MonoBehaviour
         _currentObject?.Move();
     }
 
+    private void OnDestroy()
+    {
+        var inputHandler = ServiceLocator.Instance.GetService<InputHandler>();
+        var gameState = ServiceLocator.Instance.GetService<GameStateMachine>();
+
+
+        if (inputHandler != null)
+        {
+            if (_currentHand == Hand.Left)
+            {
+                inputHandler.OnClickEvent -= OnClick;
+                inputHandler.OnClickHoldedEvent -= OnHold;
+                inputHandler.OnClickReleased -= OnRelease;
+            }
+            else
+            {
+                inputHandler.OnRightClickEvent -= OnClick;
+                inputHandler.OnRightClickHoldedEvent -= OnHold;
+                inputHandler.OnRightClickReleased -= OnRelease;
+            }
+        }
+
+        gameState.GetState<OuterWorldGameState>().OnUpdateEvent -= OuterUpdate;
+        gameState.GetState<OuterWorldGameState>().OnStartEvent -= SetupOuter;
+        gameState.GetState<OuterWorldGameState>().OnExitEvent -= DisposeOuter;
+
+    }
+
     public enum Hand
     {
         Left = 0,
@@ -61,13 +89,12 @@ public class HandController : MonoBehaviour
 
         _inUpdateFollower = GetComponent<InUpdateFollower>();
         _inUpdateFollower.SetTarget(_defaultTarget);
-        var inputHandler = ServiceLocator.Instance.GetService<InputHandler>();
 
         var gameState = ServiceLocator.Instance.GetService<GameStateMachine>();
 
         gameState.GetState<OuterWorldGameState>().OnUpdateEvent += OuterUpdate;
-        gameState.GetState<OuterWorldGameState>().OnStartEvent += () => SetupOuter(inputHandler);
-        gameState.GetState<OuterWorldGameState>().OnExitEvent += () => DisposeOuter(inputHandler);
+        gameState.GetState<OuterWorldGameState>().OnStartEvent += SetupOuter;
+        gameState.GetState<OuterWorldGameState>().OnExitEvent += DisposeOuter;
     }
 
     public bool CurrentObjectIsThat(PhysicObject obj)
@@ -88,7 +115,7 @@ public class HandController : MonoBehaviour
         _currentItemObject.gameObject.SetActive(true);
         _currentItemObject.OnPickup(this);
         _currentItemObject.transform.SetParent(_slotTransform);
-        _currentItemObject.SetPositionAndRotation(180 * (int)_currentHand);
+        _currentItemObject.SetPositionAndRotation(0);
         
         //TODO: add instanceId to slot;
         if(fromWorld) GetComponent<HandSlot>().SetItem(_currentItemObject.Item, item.InstanceId);
@@ -103,8 +130,15 @@ public class HandController : MonoBehaviour
 
     public void DeleteItem()
     {
-        if(_currentItemObject)
-            Destroy(_currentItemObject.gameObject);
+        if (_currentItemObject)
+        {
+            _currentItemObject.HideItem(() =>
+            {
+                Destroy(_currentItemObject.gameObject);
+                _currentItemObject = null;
+            });
+            return;
+        }
 
         _currentItemObject = null;
     }
@@ -123,8 +157,10 @@ public class HandController : MonoBehaviour
     {
     }
 
-    private void SetupOuter(InputHandler inputHandler)
+    private void SetupOuter()
     {
+        var inputHandler = ServiceLocator.Instance.GetService<InputHandler>();
+
         if (_currentHand == Hand.Left)
         {
             inputHandler.OnClickEvent += OnClick;
@@ -139,8 +175,10 @@ public class HandController : MonoBehaviour
         }
     }
 
-    private void DisposeOuter(InputHandler inputHandler)
+    private void DisposeOuter()
     {
+        var inputHandler = ServiceLocator.Instance.GetService<InputHandler>();
+
         if (_currentHand == Hand.Left)
         {
             inputHandler.OnClickEvent -= OnClick;
@@ -179,14 +217,18 @@ public class HandController : MonoBehaviour
     {
         if(hit.transform.TryGetComponent<IInteractable>(out var interactable))
         {
-            interactable.OnInteract();
+            if (interactable.CanInteract())
+            {
+                interactable.OnInteract();
+                return;
+            }
+
+            //note to unactive object
         }
     }
 
     private void OnHold()
     {
-        transform.SetParent(null);
-
         if (_currentItemObject)
         {
             _currentItemObject?.StopUse();

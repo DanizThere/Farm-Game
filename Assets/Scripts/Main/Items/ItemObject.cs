@@ -73,14 +73,14 @@ public abstract class ItemObject : DefaultSelectable, ISaveableObject
         _rb.useGravity = false;
         _rb.isKinematic = true;
     }
-    public virtual void HideItem()
+    public virtual void HideItem(System.Action callback = null)
     {
-        _currentHand.ClearItem();
-        _currentHand = null;
-
         _rb.useGravity = true;
         _rb.isKinematic = false;
+
+        callback?.Invoke();
     }
+
     public abstract void Use();
     public abstract void StopUse();
     public virtual void OnThrow()

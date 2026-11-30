@@ -10,7 +10,7 @@ public class MusicManager : MonoBehaviour, IService
     [SerializeField] private bool _playWithDepends = false;
     private MusicTime _time;
     private TimeManager _timeManager;
-
+    private bool _isPlaying = false;
     private void Start()
     {
         _timeManager = ServiceLocator.Instance.GetService<TimeManager>();
@@ -26,8 +26,9 @@ public class MusicManager : MonoBehaviour, IService
         //PlayMusic();
     }
 
-    public void ToggleMusic()
+    public void ToggleMusic(bool force = false)
     {
+        if (_isPlaying && !force) return;
         if (!_timeManager)
         {
             _timeManager = ServiceLocator.Instance.GetService<TimeManager>();
@@ -35,6 +36,7 @@ public class MusicManager : MonoBehaviour, IService
 
         _playWithDepends = !_playWithDepends;
         StopAllCoroutines();
+        _isPlaying = true;
 
         if(_playWithDepends)
         {

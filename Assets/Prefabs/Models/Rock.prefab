@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7357003721461845722}
   - component: {fileID: 4610057475737881556}
   - component: {fileID: 8599462098854931993}
-  - component: {fileID: 7137164772437936405}
+  - component: {fileID: 6744697843827576882}
   m_Layer: 0
   m_Name: Rock
   m_TagString: Untagged
@@ -91,8 +91,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &7137164772437936405
-MeshCollider:
+--- !u!65 &6744697843827576882
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -109,7 +109,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4013275331872712965, guid: 16b80206935de7d428f8b61d5eda0032, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.77655673, y: 0.4699087, z: 0.821498}
+  m_Center: {x: -0.07502219, y: -0.011788629, z: -0.03864619}

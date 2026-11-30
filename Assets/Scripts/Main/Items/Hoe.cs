@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class Hoe : ToolItemObject
 {
-    public override void HideItem()
+    public override void HideItem(System.Action callback)
     {
-        base.HideItem();
+        base.HideItem(callback);
     }
 
     public override void OnPickup(HandController handController)
@@ -25,7 +25,7 @@ public class Hoe : ToolItemObject
 
     public override void StopUse()
     {
-
+        base.StopUse();
     }
 
     public override void Use()
@@ -34,6 +34,8 @@ public class Hoe : ToolItemObject
         {
             if (hit.transform.TryGetComponent<Dirt>(out var dirt))
             {
+                _animator?.SetBool("IsInteract", true);
+
                 dirt.Dig();
                 base.Use();
             }

@@ -6,10 +6,10 @@ public class Fading : MonoBehaviour
     [SerializeField] private CanvasGroup _group;
     [SerializeField] private float _duration;
 
-    public void Fade()
+    public void Fade(System.Action callback = null)
     {
         _group.gameObject.SetActive(true);
-        _group.DOFade(1, _duration);
+        _group.DOFade(1, _duration).OnComplete(() => callback?.Invoke());
     }
 
     public void UnFade()

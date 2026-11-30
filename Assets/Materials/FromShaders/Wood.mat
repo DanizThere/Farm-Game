@@ -126,8 +126,12 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
+    - _GradientNoiseScale: 5.2
     - _HeightBlend: 5
     - _Metallic: 0
+    - _NoiseCutoff: 0.69
+    - _NoiseScale: 8
+    - _NoiseScaleFloat: 23.17
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
@@ -144,7 +148,8 @@ Material:
     - _TimeScale: 0.2
     - _WindHeight: 0.2
     - _WindIntensity: 0.1
-    - _WindNoiseSpeed: 0.5
+    - _WindNoiseSpeed: 1
+    - _WoodRotation: 1.44
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
@@ -152,12 +157,16 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BottomColor: {r: 0.07924521, g: 0.046564568, b: 0.041117795, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _CornerColor: {r: 0.4792453, g: 0.25228196, b: 0.25228196, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FarColor: {r: 0.04905659, g: 0.03496439, b: 0.030266989, a: 1}
-    - _MainColor: {r: 0.4566037, g: 0.33213726, b: 0.2989462, a: 1}
+    - _MainColor: {r: 0.4943396, g: 0.29380557, b: 0.29380557, a: 1}
     - _NearFarRange: {r: 10.5, g: 16, b: 0, a: 0}
+    - _NoiseScaleVector: {r: 14.04, g: 4, b: 0, a: 0}
+    - _SecondColor: {r: 0.2754717, g: 0.17203985, b: 0.17203985, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _WindNoise: {r: 5, g: 5, b: 0, a: 0}
+    - _WindDirection: {r: 0.5, g: 0, b: 0, a: 0}
+    - _WindNoise: {r: 1, g: 1, b: 0, a: 0}
     - _WindNoiseContrast: {r: 0.2, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

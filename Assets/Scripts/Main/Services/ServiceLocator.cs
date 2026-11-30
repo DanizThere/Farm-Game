@@ -39,6 +39,11 @@ public class ServiceLocator : MonoBehaviour
         _services.Add(service.GetType(), service);
     }
 
+    public bool ServiceExist(IService service)
+    {
+        return _services.ContainsKey(service.GetType());
+    }
+
     public T GetService<T>()
     {
         if(!_services.TryGetValue(typeof(T), out var service))

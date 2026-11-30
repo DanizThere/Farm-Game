@@ -36,7 +36,7 @@ public class PlayerInteract : MonoBehaviour
         {
             if(hit.transform.TryGetComponent<OutlineInteractor>(out var interactor))
             {
-                if (interactor == _interactor) return;
+                _interactor?.Hide();
                 _interactor = interactor;
                 _interactor.Show();
                 

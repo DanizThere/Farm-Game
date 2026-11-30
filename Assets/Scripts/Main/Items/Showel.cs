@@ -23,9 +23,9 @@ public class Showel : ToolItemObject
         };
     }
 
-    public override void HideItem()
+    public override void HideItem(System.Action callback)
     {
-        base.HideItem();
+        base.HideItem(callback);
     }
 
     public override void OnPickup(HandController handController)
@@ -50,6 +50,7 @@ public class Showel : ToolItemObject
 
     public override void StopUse()
     {
+        base.StopUse();
     }
 
     public override void Use()
@@ -68,7 +69,7 @@ public class Showel : ToolItemObject
             if(dirtController.ShowDirt(ceilPoint.x, ceilPoint.z))
             {
                 base.Use();
-                _animator?.SetTrigger("Dig");
+                _animator?.SetBool("IsInteract", true);
             }
         }
 

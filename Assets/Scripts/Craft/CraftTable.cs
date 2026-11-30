@@ -89,4 +89,10 @@ public class CraftTable : MonoBehaviour, IInteractable
 
         ServiceLocator.Instance.GetService<GameStateMachine>().SetState<UIGameState>();
     }
+
+    //crafttable should be always interactivable
+    public bool CanInteract()
+    {
+        return true;
+    }
 }

@@ -16,8 +16,22 @@ public class PlayerInitializer : MonoBehaviour
     public void Initialize(PlayerData data, Vector3? startPosition = null)
     {
         _player = Instantiate(_playerPrefab);
-        if(startPosition.HasValue)
+
+        var previousScene = ServiceLocator.Instance.GetService<SceneService>()?.PreviousSceneName;
+
+        if (startPosition.HasValue)
             _player.SetPosition(startPosition.Value);
+
+        if (!string.IsNullOrEmpty(previousScene))
+        {
+            var sceneData = FindAnyObjectByType<SceneData>();
+            if (sceneData == null) return;
+
+            var enterPoint = sceneData.GetTransitionPoint(previousScene);
+            if (enterPoint == Vector3.zero) return;
+            _player.SetPosition(enterPoint);
+        }
+
         var camera = Instantiate(_cameraPrefab);
 
         var leftController = Instantiate(_leftHandControllerPrefab);

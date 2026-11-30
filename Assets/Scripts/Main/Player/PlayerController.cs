@@ -9,7 +9,7 @@ public class PlayerController : MonoBehaviour
     public Transform BodyTransform => _playerMovement.Body;
     public Transform ModelTransform => _playerMovement.Model;
 
-    [SerializeField] private List<HandController> _hands;
+    [SerializeField] private List<HandController> _hands = new();
 
     [SerializeField] private Transform _cameraPosition;
 

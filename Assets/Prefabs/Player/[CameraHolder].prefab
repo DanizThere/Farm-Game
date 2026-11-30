@@ -1,5 +1,61 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2860424595317234803
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2421612239516789356}
+  - component: {fileID: 4193459591396664673}
+  m_Layer: 0
+  m_Name: Bobbing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2421612239516789356
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2860424595317234803}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3112777483992298108}
+  m_Father: {fileID: 863456216782465892}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4193459591396664673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2860424595317234803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9406ebf1e3209a94493413ad28bb5836, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemBobbing
+  isRunning: 0
+  EnableBobbing: 1
+  _bobAmountX: 0.02
+  _bobAmountY: 0.03
+  _bobSpeed: 6
+  _runAmountMultiplier: 1.8
+  _runSpeedMultiplier: 1.7
+  _runTransitionSpeed: 6
+  _tiltAmountX: 2
+  _tiltAmountZ: 3
+  _returnSmoothness: 8
 --- !u!1 &3350191118548189846
 GameObject:
   m_ObjectHideFlags: 0
@@ -28,7 +84,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3350191118548189846}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -37,7 +93,7 @@ Transform:
   - {fileID: 4302332372101396932}
   - {fileID: 6995803254690372161}
   - {fileID: 3672192826583688194}
-  m_Father: {fileID: 863456216782465892}
+  m_Father: {fileID: 2421612239516789356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &8807762679645382622
 Camera:
@@ -205,7 +261,7 @@ GameObject:
   - component: {fileID: 5968579365591429747}
   - component: {fileID: 8818293115676021569}
   m_Layer: 5
-  m_Name: Image
+  m_Name: BlackImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -521,7 +577,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3112777483992298108}
+  - {fileID: 2421612239516789356}
   - {fileID: 6565736207780174641}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -564,5 +620,6 @@ MonoBehaviour:
   _rightHandTransform: {fileID: 6995803254690372161}
   _inUpdateFollower: {fileID: 8267620062163888076}
   _fading: {fileID: 5968579365591429747}
+  _bobbing: {fileID: 4193459591396664673}
   _camera: {fileID: 8807762679645382622}
   _cameraMovement: {fileID: 447724490887675106}

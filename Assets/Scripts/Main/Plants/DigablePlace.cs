@@ -48,7 +48,7 @@ public class DigablePlace : MonoBehaviour
 
     public bool CanDig(Vector3 point)
     {
-        return (point - transform.position).sqrMagnitude <= _radius * _radius;
+        return (transform.position - point).sqrMagnitude <= _radius * _radius;
     }
 
     

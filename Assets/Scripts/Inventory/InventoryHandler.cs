@@ -11,6 +11,14 @@ public class InventoryHandler : SLMonoBehaviour
     private float _showProgress = 0f;
     private ProgressSlider _slider;
 
+    private void OnDestroy()
+    {
+        var outerState = _gameStateMachine.GetState<OuterWorldGameState>();
+        outerState.OnUpdateEvent -= OnUpdateOuter;
+        var uiState = _gameStateMachine.GetState<InventoryGameState>();
+        uiState.OnUpdateEvent -= OnUpdateUI;
+    }
+
     protected override void SLStart()
     {
         base.SLStart();

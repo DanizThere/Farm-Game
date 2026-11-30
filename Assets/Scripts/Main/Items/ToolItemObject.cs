@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -27,6 +28,12 @@ public abstract class ToolItemObject : ItemObject
     public override void OnPickup(HandController handController)
     {
         base.OnPickup(handController);
+        _animator?.SetTrigger("Show");
+    }
+
+    public override void HideItem(System.Action callback = null)
+    {
+        StartCoroutine(HideEnumerator(() => base.HideItem(callback)));
     }
 
     public override void OnThrow()
@@ -48,5 +55,19 @@ public abstract class ToolItemObject : ItemObject
                 _currentHand?.ClearItem();
             }
         }
+    }
+
+    public override void StopUse()
+    {
+        _animator?.SetBool("IsInteract", false);
+    }
+
+    private IEnumerator HideEnumerator(System.Action callback = null)
+    {
+        _animator.SetTrigger("Hide");
+        var time = _animator.GetCurrentAnimatorStateInfo(0).length;
+        yield return new WaitForSeconds(time);
+
+        callback?.Invoke();
     }
 }

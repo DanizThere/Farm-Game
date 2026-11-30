@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class OutlineInteractor : MonoBehaviour
 {
-    [SerializeField] private Renderer _renderer;
-    private Material _outline;
+    [SerializeField] private Renderer[] _renderer;
+    private Material[] _outline;
     private Color _defaultColor;
     private Color _interactColor = Color.white;
     private float _defaultOutline;
@@ -12,24 +12,23 @@ public class OutlineInteractor : MonoBehaviour
 
     private void Awake()
     {
-        if (!_renderer)
+        if (!_renderer.Any())
         {
-            _renderer = GetComponent<Renderer>();
-            if (!_renderer)
-            {
-                _renderer = GetComponentInChildren<Renderer>();
-            }
+            _renderer = GetComponentsInChildren<Renderer>();
         }
 
         var requiredShader = Shader.Find("Shader Graphs/Outline");
 
-        var materials = _renderer.materials;
-        _outline = materials.FirstOrDefault(x => x != null && x.shader == requiredShader);
+        var materials = _renderer.SelectMany(x => x.materials).Where(x => x != null && x.shader == requiredShader);
+        _outline = materials.ToArray();
 
-        if (_outline != null)
+        if (_outline.Any())
         {
-            _defaultColor = _outline.GetColor("_Color");
-            _defaultOutline = _outline.GetFloat("_Outline");
+            foreach(var  material in _outline)
+            {
+                _defaultColor = material.GetColor("_Color");
+                _defaultOutline = material.GetFloat("_Outline");
+            }  
         }
     }
     public void Allow()
@@ -57,10 +56,12 @@ public class OutlineInteractor : MonoBehaviour
 
     private void SetOutline(Color color, float outline)
     {
-        if (_outline == null) return;
-        _outline.SetColor("_Color", color);
-        _outline.SetFloat("_Outline", outline);
+        if (!_outline.Any()) return;
 
-        _renderer.materials = _renderer.materials;
+        foreach (var material in _outline)
+        {
+            material.SetColor("_Color", color);
+            material.SetFloat("_Outline", outline);
+        }
     }
 }

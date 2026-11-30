@@ -184,7 +184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer: {fileID: 629103355442380119}
+  _renderer:
+  - {fileID: 629103355442380119}
 --- !u!114 &6831098968825225629
 MonoBehaviour:
   m_ObjectHideFlags: 0

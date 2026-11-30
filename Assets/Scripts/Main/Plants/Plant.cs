@@ -36,6 +36,8 @@ public class Plant : NPC
 
     [SerializeField] private AudioSource _onSlapSound;
 
+    [SerializeField] private DayStage _growStage = DayStage.Night;
+
     [SerializeField] private PlantStage _startStage = PlantStage.Seed;
     [SerializeField] private float _mutliplyingChance = .5f; 
     [SerializeField] private float _defaultScale = .3f;
@@ -78,7 +80,7 @@ public class Plant : NPC
     protected override void NPCStart()
     {
         _timeManager = ServiceLocator.Instance.GetService<TimeManager>();
-        _timeManager.OnDayChange += Grow;
+        _timeManager.OnChangeStage += Grow;
 
         SearchDirt();
 
@@ -207,6 +209,7 @@ public class Plant : NPC
 
     private void Grow()
     {
+        if (_timeManager.CurrentStage != _growStage) return;
         if (!_plantHealth.IsAlive) return;
 
         _stageProgress += 1 + _currentBonus!.Bonus;

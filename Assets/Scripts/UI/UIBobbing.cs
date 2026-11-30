@@ -16,8 +16,6 @@ public class UIBobbing : MonoBehaviour
     [SerializeField] private float _tiltAmountX = 2f;
     [SerializeField] private float _tiltAmountZ = 3f;
 
-    [SerializeField] private float _returnSmoothness = 8f;
-
     private Vector3 _initialLocalPosition;
     private Quaternion _initialLocalRotation;
 

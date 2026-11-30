@@ -141,23 +141,24 @@ Material:
     - _Surface: 0
     - _TerrainOffset: 0
     - _TerrainSize: 50
-    - _TimeScale: 0.2
+    - _TimeScale: 0.1
     - _WindHeight: 0.2
     - _WindIntensity: 0.1
-    - _WindNoiseSpeed: 0.5
+    - _WindNoiseSpeed: 1
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _BottomColor: {r: 0.21183576, g: 0.16976145, b: 0.4264151, a: 1}
+    - _BottomColor: {r: 0.12872191, g: 0.381132, b: 0.22541551, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FarColor: {r: 0.15465288, g: 0.4037736, b: 0.30360207, a: 1}
-    - _MainColor: {r: 0.34374505, g: 0.78867924, b: 0.49482843, a: 1}
+    - _FarColor: {r: 0.13322175, g: 0.3056603, b: 0.23560713, a: 1}
+    - _MainColor: {r: 0.2635172, g: 0.6377357, b: 0.38936064, a: 1}
     - _NearFarRange: {r: 10.5, g: 16, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _WindNoise: {r: 5, g: 10, b: 0, a: 0}
+    - _WindDirection: {r: 0.5, g: 0, b: 0, a: 0}
+    - _WindNoise: {r: 10, g: 10, b: 0, a: 0}
     - _WindNoiseContrast: {r: 0.2, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

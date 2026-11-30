@@ -58,21 +58,25 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
         _speed = _currentSpeed = _moveSpeed;
 
-        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnStartEvent += () =>
-        {
-            _controller.OnJumpEvent += Jump;
-            _controller.OnSprintEvent += OnRun;
-            _controller.OnSprintReleasedEvent += OnWalk;
-            _controller.OnSprintHoldedEvent += OnWalk;
-        };
+        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnStartEvent += SetupEvents;
 
-        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnExitEvent += () =>
-        {
-            _controller.OnJumpEvent -= Jump;
-            _controller.OnSprintEvent -= OnRun;
-            _controller.OnSprintReleasedEvent -= OnWalk;
-            _controller.OnSprintHoldedEvent -= OnWalk;
-        };
+        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnExitEvent += OutputEvents;
+    }
+
+    private void SetupEvents()
+    {
+        _controller.OnJumpEvent += Jump;
+        _controller.OnSprintEvent += OnRun;
+        _controller.OnSprintReleasedEvent += OnWalk;
+        _controller.OnSprintHoldedEvent += OnWalk;
+    }
+
+    private void OutputEvents()
+    {
+        _controller.OnJumpEvent -= Jump;
+        _controller.OnSprintEvent -= OnRun;
+        _controller.OnSprintReleasedEvent -= OnWalk;
+        _controller.OnSprintHoldedEvent -= OnWalk;
     }
 
     private void Update()
@@ -98,6 +102,16 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
         }
 
         _wasGrounded = _isGrounded;
+    }
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        var body = hit.collider.attachedRigidbody;
+
+        if (body == null || body.isKinematic) return;
+        if (hit.moveDirection.y < -0.3f) return;
+
+        var pushDir = new Vector3(hit.moveDirection.x, 0, hit.moveDirection.z);
+        body.AddForce(pushDir * 2, ForceMode.Impulse);
     }
 
     private void PlayFootstepSound()
@@ -134,8 +148,13 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
     private void OnDestroy()
     {
         _controller.OnJumpEvent -= Jump;
-        _controller.OnSprintHoldedEvent -= OnRun;
+        _controller.OnSprintEvent -= OnRun;
         _controller.OnSprintReleasedEvent -= OnWalk;
+        _controller.OnSprintHoldedEvent -= OnWalk;
+
+        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnStartEvent -= SetupEvents;
+
+        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnExitEvent -= OutputEvents;
     }
 
     private void OnRun()
