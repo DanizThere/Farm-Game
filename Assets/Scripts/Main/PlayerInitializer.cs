@@ -17,13 +17,14 @@ public class PlayerInitializer : MonoBehaviour
     {
         _player = Instantiate(_playerPrefab);
 
-        var previousScene = ServiceLocator.Instance.GetService<SceneService>()?.PreviousSceneName;
+        var sceneService = ServiceLocator.Instance.GetService<SceneService>();
 
         if (startPosition.HasValue)
             _player.SetPosition(startPosition.Value);
 
-        if (!string.IsNullOrEmpty(previousScene))
+        if (sceneService.HasPreviousScene())
         {
+            var previousScene = sceneService.PreviousSceneName;
             var sceneData = FindAnyObjectByType<SceneData>();
             if (sceneData == null) return;
 
@@ -39,18 +40,23 @@ public class PlayerInitializer : MonoBehaviour
 
         var inventory = ServiceLocator.Instance.GetService<InventoryController>();
 
-        leftController.GetComponent<HandSlot>().Initialize(leftController, inventory);
-        rightController.GetComponent<HandSlot>().Initialize(rightController, inventory);
+        var leftSlot = inventory.Inventory.GetHandSlot(leftController.CurrentHandType.ToString());
+        var rightSlot = inventory.Inventory.GetHandSlot(rightController.CurrentHandType.ToString());
+        
+        inventory.ClearOldHandSlots();
+
+        leftController.GetComponent<HandSlot>().Initialize(leftController, inventory, leftSlot?.Item, leftSlot?.InstanceId);
+        rightController.GetComponent<HandSlot>().Initialize(rightController, inventory, rightSlot?.Item, rightSlot?.InstanceId);
 
         camera.Initialize(_player.CameraTransform, _player.BodyTransform, _player.ModelTransform);
 
         _player.Load(data,
-        new BobbingTransforms 
-        { 
+        new BobbingTransforms
+        {
             CameraHandlerTransform = camera.transform,
             CameraTransform = camera.Camera.transform
         },
-        new List<HandController> { leftController, rightController});
+        new List<HandController> { leftController, rightController });
 
         var handler = ServiceLocator.Instance.GetService<CameraHandler>();
         handler.SetHolder(camera);

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ItemBobbing : MonoBehaviour
+public class ItemBobbing : MonoBehaviour, IPauseable
 {
     public bool isRunning = false;
     public bool EnableBobbing = true;
@@ -27,6 +27,8 @@ public class ItemBobbing : MonoBehaviour
     private float _time;
     private float _runBlend = 0f;
 
+    public float TimeScale { get; set; } = 1f;
+
     private void Start()
     {
         _initialLocalPosition = transform.localPosition;
@@ -47,8 +49,8 @@ public class ItemBobbing : MonoBehaviour
 
         if (EnableBobbing)
         {
-            float sinX = Mathf.Sin(_time * _bobSpeed);
-            float sinY = Mathf.Sin(_time * _bobSpeed * 2f);
+            float sinX = Mathf.Sin(_time * _bobSpeed * TimeScale);
+            float sinY = Mathf.Sin(_time * _bobSpeed * 2f * TimeScale);
 
             _targetPositionOffset = new Vector3(
                 sinX * _bobAmountX * currentAmountMultiplier,
@@ -76,5 +78,15 @@ public class ItemBobbing : MonoBehaviour
             _initialLocalRotation * _targetRotationOffset,
             Time.deltaTime * _returnSmoothness
         );
+    }
+
+    public void ResetTimeScale()
+    {
+        TimeScale = 1f;
+    }
+
+    public void SetTimeScale(float timescale)
+    {
+        TimeScale = timescale;
     }
 }

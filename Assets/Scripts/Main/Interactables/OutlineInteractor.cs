@@ -1,35 +1,35 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
 public class OutlineInteractor : MonoBehaviour
 {
-    [SerializeField] private Renderer[] _renderer;
-    private Material[] _outline;
-    private Color _defaultColor;
-    private Color _interactColor = Color.white;
-    private float _defaultOutline;
+    [SerializeField] private Renderer[] _selectedRenderers;
+    [SerializeField] private Color _defaultColor = Color.black;
+    [SerializeField] private Color _interactColor = Color.white;
+    [SerializeField] private float _defaultOutline = 1.02f;
     private bool _allowShow = true;
+
+    private List<CustomMaterial> _materials = new();
+    private bool _canShow = false;
 
     private void Awake()
     {
-        if (!_renderer.Any())
-        {
-            _renderer = GetComponentsInChildren<Renderer>();
-        }
-
         var requiredShader = Shader.Find("Shader Graphs/Outline");
 
-        var materials = _renderer.SelectMany(x => x.materials).Where(x => x != null && x.shader == requiredShader);
-        _outline = materials.ToArray();
+        var materials = new List<CustomMaterial>();
 
-        if (_outline.Any())
+        foreach(var renderer in _selectedRenderers)
         {
-            foreach(var  material in _outline)
-            {
-                _defaultColor = material.GetColor("_Color");
-                _defaultOutline = material.GetFloat("_Outline");
-            }  
+            var requiredMaterial = renderer.materials.FirstOrDefault(x => x.shader == requiredShader);
+            if (requiredMaterial == null) continue;
+
+            var newMaterial = new CustomMaterial(renderer, requiredMaterial);
+            materials.Add(newMaterial);
         }
+
+        _materials = materials;
+        _canShow = true;
     }
     public void Allow()
     {
@@ -44,24 +44,27 @@ public class OutlineInteractor : MonoBehaviour
 
     public void Show()
     {
-        if (_outline == null || !_allowShow) return;
+        if (!_materials.Any() || !_allowShow) return;
         SetOutline(_interactColor, _defaultOutline);
     }
 
     public void Hide()
     {
-        if (_outline == null) return;
+        if (!_materials.Any()) return;
         SetOutline(_defaultColor, _defaultOutline);
     }
 
     private void SetOutline(Color color, float outline)
     {
-        if (!_outline.Any()) return;
+        if (!_canShow) return;
+        if (!_materials.Any()) return;
 
-        foreach (var material in _outline)
+        foreach (var material in _materials)
         {
-            material.SetColor("_Color", color);
-            material.SetFloat("_Outline", outline);
+            material.MaterialPropertyBlock.SetColor("_Color", color);
+            material.MaterialPropertyBlock.SetFloat("_Outline", outline);
+
+            material.Renderer.SetPropertyBlock(material.MaterialPropertyBlock);
         }
     }
 }

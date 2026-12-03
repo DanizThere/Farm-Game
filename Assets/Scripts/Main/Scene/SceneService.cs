@@ -7,6 +7,7 @@ using UnityEngine.SceneManagement;
 
 public class SceneService : MonoBehaviour, IService
 {
+    [SerializeField] private List<string> _gameSceneNames = new();
     private Fading _fading;
     public string PreviousSceneName { get; private set; }
 
@@ -19,6 +20,11 @@ public class SceneService : MonoBehaviour, IService
     void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    public bool HasPreviousScene()
+    {
+        return !string.IsNullOrEmpty(PreviousSceneName) && _gameSceneNames.Contains(PreviousSceneName);
     }
 
     private void GetFading()

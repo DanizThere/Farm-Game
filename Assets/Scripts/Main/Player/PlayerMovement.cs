@@ -5,10 +5,13 @@ using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
+public class PlayerMovement : MonoBehaviour, IPauseable, IMovement
 {
     public Transform Body => _body;
     public Transform Model => _model;
+
+    public float TimeScale { get; set; } = 1f;
+
     [SerializeField] private CharacterController _characterController;
     [SerializeField] private Transform _body;
     [SerializeField] private Transform _model;
@@ -34,8 +37,7 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
     private bool _isRunning;
 
     private InputHandler _controller;
-    
-    private float _timeScale = 1f;
+   
     private float _speedScale = 1f;
 
     private List<HandController> _hands = new();
@@ -45,6 +47,8 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
     private bool _isGrounded;
     private float _floatingTime;
+
+    private PauseService _pauseService;
 
 
     public void Initialize(List<HandController> handControllers, PlayerData data)
@@ -58,6 +62,7 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
         _speed = _currentSpeed = _moveSpeed;
 
+        _pauseService = ServiceLocator.Instance.GetService<PauseService>();
         ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnStartEvent += SetupEvents;
 
         ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnExitEvent += OutputEvents;
@@ -81,6 +86,8 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
     private void Update()
     {
+        if (_pauseService.OnPause) return;
+
         _isGrounded = Physics.Raycast(transform.position, Vector3.down, _characterController.height * .5f + .1f);
         if (_controller && _characterController.enabled)
             Move(_controller.Direction);
@@ -125,7 +132,7 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
         if (_isGrounded && _characterController.velocity.magnitude > .1f)
         {
-            _footstepTimer += Time.deltaTime;
+            _footstepTimer += Time.deltaTime * _speed / _moveSpeed;
             return;
         }
 
@@ -134,12 +141,14 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
     private void FixedUpdate()
     {
+        if (_pauseService.OnPause) return;
+
         if (_characterController.isGrounded && _velocity.y < 0f)
         {
             _velocity.y = -2f;
         }
 
-        _velocity.y += _gravityForce * -1 * _timeScale * Time.fixedDeltaTime;
+        _velocity.y += _gravityForce * -1 * TimeScale * Time.fixedDeltaTime;
 
         if(_characterController.enabled)
             _characterController.Move(_velocity);
@@ -176,7 +185,7 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
 
     public void SetTimeScale(float timeScale)
     {
-        _timeScale = timeScale;
+        TimeScale = timeScale;
     }
 
     public void SetPosition(Vector3 position)
@@ -194,7 +203,7 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
         var delta = _currentSpeed * Time.deltaTime * direction * _speedScale;
         var newPosition = _body.position + delta;
 
-        _moveBool = (newPosition - _body.position).magnitude > 0f;
+        _moveBool = _characterController.velocity.magnitude > .1f;
         _modelAnimator.SetBool("Move", _moveBool);
         foreach (var hand in _hands)
         {
@@ -223,7 +232,7 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
     {
         if (_characterController.isGrounded)
         {
-            _velocity.y = Mathf.Sqrt(_jumpForce * -1f * -_gravityForce * _timeScale);
+            _velocity.y = Mathf.Sqrt(_jumpForce * -1f * -_gravityForce * TimeScale);
             _modelAnimator.SetTrigger("Jump");
             _audioSource.PlayOneShot(_jumpSound);
         }
@@ -232,5 +241,10 @@ public class PlayerMovement : MonoBehaviour, IFreezeable, IMovement
     public void SetSpeedScale(float obj)
     {
         _speedScale = obj;
+    }
+
+    public void ResetTimeScale()
+    {
+        TimeScale = 1f;
     }
 }

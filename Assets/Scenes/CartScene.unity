@@ -194,9 +194,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer:
-  - {fileID: 53698107}
+  _selectedRenderers:
   - {fileID: 2097288348}
+  - {fileID: 53698107}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!1 &185181195
 GameObject:
   m_ObjectHideFlags: 0
@@ -267,7 +270,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer: []
+  _selectedRenderers:
+  - {fileID: 589248243}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!1 &340262994 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6050932924076230635, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
@@ -290,12 +297,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer:
+  _selectedRenderers:
   - {fileID: 340262996}
-  - {fileID: 1264381801}
   - {fileID: 844979494}
   - {fileID: 16055460}
   - {fileID: 1591747941}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!65 &340262999
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -417,10 +426,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer:
+  _selectedRenderers:
   - {fileID: 415437508}
   - {fileID: 2124688632}
   - {fileID: 1528586875}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!1 &569992358
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,6 +779,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3329902420748629119, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
+--- !u!23 &589248242 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -2570857164323801166, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
+  m_PrefabInstance: {fileID: 589248239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &589248243 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1365323799884946681, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
+  m_PrefabInstance: {fileID: 589248239}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &589248244 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1985603183079853826, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
+  m_PrefabInstance: {fileID: 589248239}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &663867907
 GameObject:
   m_ObjectHideFlags: 0
@@ -1579,6 +1606,11 @@ Transform:
   - {fileID: 1774561576}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1152076348 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 589928367305001432, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
+  m_PrefabInstance: {fileID: 589248239}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1179769461 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6499529959314878404, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
@@ -1617,7 +1649,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer: []
+  _selectedRenderers:
+  - {fileID: 1152076348}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!1 &1191128714
 GameObject:
   m_ObjectHideFlags: 0
@@ -1692,7 +1728,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer: []
+  _selectedRenderers:
+  - {fileID: 589248242}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!1 &1194549560 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8606165603986439036, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
@@ -1736,9 +1776,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer:
-  - {fileID: 1194549562}
+  _selectedRenderers:
   - {fileID: 2097288348}
+  - {fileID: 1194549562}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!1 &1219534617 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6763858364670572316, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
@@ -1812,8 +1855,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer:
+  _selectedRenderers:
   - {fileID: 1250654367}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
 --- !u!65 &1250654366
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1908,11 +1954,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!23 &1264381801 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -4707013992425383191, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
-  m_PrefabInstance: {fileID: 589248239}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1348590884
 GameObject:
   m_ObjectHideFlags: 0
@@ -2300,6 +2341,8 @@ MonoBehaviour:
   - rid: 218928209432412475
   - rid: 218928775778533462
   - rid: 218928852018659416
+  - rid: 8578534929918328919
+  - rid: 8578534929918328920
   _levelEntryPoint: {fileID: 1663914699}
   references:
     version: 2
@@ -2368,6 +2411,7 @@ MonoBehaviour:
         - {fileID: 320849170854979978, guid: bf48c6add22cc3c40a72084c8202f913, type: 3}
         - {fileID: 5553509786210556586, guid: 4145f919e190d0c43927133c8b703f79, type: 3}
         - {fileID: 5679211143353648238, guid: bcfdf58b81aa949439cd162d29666c61, type: 3}
+        - {fileID: 8473327872700078360, guid: 1e4dfcd5f25bea142bd12600cb27304e, type: 3}
         _viewController: {fileID: 3166841698068855423, guid: 3f8b39c49dcad95468b47080153969e0, type: 3}
     - rid: 5509597083523350742
       type: {class: CommentaryBootstraper, ns: , asm: Assembly-CSharp}
@@ -2376,6 +2420,12 @@ MonoBehaviour:
       type: {class: DialogueSystemBootstrap, ns: , asm: Assembly-CSharp}
       data:
         _prefab: {fileID: 8413702123441774252, guid: 70ac0577cb9b4af49809e5c2fe206cc5, type: 3}
+    - rid: 8578534929918328919
+      type: {class: PauseServiceBootstraper, ns: , asm: Assembly-CSharp}
+      data: 
+    - rid: 8578534929918328920
+      type: {class: PlayerServiceBootstraper, ns: , asm: Assembly-CSharp}
+      data: 
 --- !u!4 &1663914698
 Transform:
   m_ObjectHideFlags: 0
@@ -2460,7 +2510,7 @@ MonoBehaviour:
       JumpForce: 0.1
       Money: 1000
       HandDistance: 5
-    PlayerStartPosition: {x: 9.77, y: 0, z: 3.03}
+    PlayerStartPosition: {x: 8.05269, y: 1, z: -5.70199}
     UnlockedRecipes:
     - {fileID: 11400000, guid: 1c3e4cfff9933a445a8e75a9bc583738, type: 2}
   _items: {fileID: 1663914702}
@@ -2640,7 +2690,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a74667420ed8649ac1d639990f6c47, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutlineInteractor
-  _renderer: []
+  _selectedRenderers:
+  - {fileID: 589248244}
+  _defaultColor: {r: 0, g: 0, b: 0, a: 1}
+  _interactColor: {r: 1, g: 1, b: 1, a: 1}
+  _defaultOutline: 1.02
+--- !u!1 &1977103384
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1977103385}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1977103385
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1977103384}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.05269, y: 1, z: -5.70199}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2072223808 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6014503084441653313, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
@@ -2744,3 +2829,4 @@ SceneRoots:
   - {fileID: 663867908}
   - {fileID: 589248239}
   - {fileID: 1250654369}
+  - {fileID: 1977103385}

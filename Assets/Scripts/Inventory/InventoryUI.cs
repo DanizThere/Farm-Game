@@ -20,6 +20,7 @@ public class InventoryUI : View, IDropHandler
         _isActive.ValueChanged += _panel.SetActive;
     }
 
+
     public void Setup(Inventory inventory, List<HandSlot> hands)
     {
         _inventory = inventory;
@@ -38,8 +39,8 @@ public class InventoryUI : View, IDropHandler
             Destroy(slot.gameObject);
         }
 
-        if(_inventory != null)
-            _inventory.OnInventoryChanged -= RefreshUI;
+        _inventory.OnInventoryChanged -= RefreshUI;
+
     }
 
     private void RefreshUI()

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class InventoryController : SLMonoBehaviour, IService
 {
@@ -20,6 +22,11 @@ public class InventoryController : SLMonoBehaviour, IService
 
         _gameStateMachine.GetState<InventoryGameState>().OnExitEvent += HideUI;
         _gameStateMachine.GetState<InventoryGameState>().OnStartEvent += ShowUI;
+    }
+
+    public void ClearOldHandSlots()
+    {
+        _slots.Clear();
     }
 
     public void OpenChest(ChestUI chestUI, InventoryUI inventoryUI)

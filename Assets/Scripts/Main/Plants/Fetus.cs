@@ -4,6 +4,7 @@ using UnityEngine;
 public class Fetus : ItemObject
 {
     [SerializeField] private float _saturation = 10f;
+    [SerializeField] private string _foodName;
     [SerializeField] private FoodType _foodType = FoodType.Vegetable;
 
     private bool _isTriggered;
@@ -16,7 +17,8 @@ public class Fetus : ItemObject
         if (_isTriggered) return;
 
         _isTriggered = true;
-        _currentHand.Eat(_saturation, _foodType);
+        var foodName = string.IsNullOrEmpty(_foodName) ? _foodType.ToString() : _foodName;
+        _currentHand.Eat(_saturation, foodName);
         StartCoroutine(EatAnimEnumerator());
     }
 

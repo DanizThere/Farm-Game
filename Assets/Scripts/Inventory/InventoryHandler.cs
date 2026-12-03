@@ -17,6 +17,8 @@ public class InventoryHandler : SLMonoBehaviour
         outerState.OnUpdateEvent -= OnUpdateOuter;
         var uiState = _gameStateMachine.GetState<InventoryGameState>();
         uiState.OnUpdateEvent -= OnUpdateUI;
+
+        Destroy(_slider.gameObject);
     }
 
     protected override void SLStart()
@@ -29,8 +31,10 @@ public class InventoryHandler : SLMonoBehaviour
         _gameStateMachine = ServiceLocator.Instance.GetService<GameStateMachine>() ??
             throw new System.NullReferenceException($"{nameof(GameStateMachine)} doesn't exist");
 
-        var go = Instantiate(ServiceLocator.Instance.GetService<ViewController>().Get<ProgressSlider>(), 
-            ServiceLocator.Instance.GetService<ViewController>().Canvas2D.transform);
+        var viewController = ServiceLocator.Instance.GetService<ViewController>();
+
+        var prefab = viewController.Get<ProgressSlider>();
+        var go = Instantiate(prefab, viewController.Canvas2D.transform);
         _slider = go;
         _slider.Setup(showText: true);
         _slider.Hide();

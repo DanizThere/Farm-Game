@@ -171,10 +171,8 @@ GameObject:
   - component: {fileID: 2330643615135394987}
   - component: {fileID: 5943291181247618763}
   - component: {fileID: 5053414974455030398}
-  - component: {fileID: 2560390118497044483}
   - component: {fileID: 554839085417424495}
   - component: {fileID: 4053644711594262}
-  - component: {fileID: 3116721866386683039}
   - component: {fileID: 8653209756455517970}
   - component: {fileID: 5268980012323425509}
   - component: {fileID: 1736297600696962196}
@@ -253,25 +251,6 @@ MonoBehaviour:
   _landSound: {fileID: 8300000, guid: 565809272bcfa5e4da01989b0e812bf7, type: 3}
   _gravityForce: 1
   _jumpForce: 0.06
---- !u!114 &2560390118497044483
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4639566974258648255}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f56b037b0b6120e45ab1fc952d3ced9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Bobbing
-  _characterController: {fileID: 5943291181247618763}
-  _enable: 1
-  _smooth: 10
-  _amplitude: 0.15
-  _frequency: 10
-  _cameraTransform: {fileID: 0}
-  _cameraHolderTransform: {fileID: 0}
 --- !u!114 &554839085417424495
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,22 +279,8 @@ MonoBehaviour:
   _cameraPosition: {fileID: 5524167187058330425}
   _xForceScale: 0.02
   _yForceScale: 0.01
-  _playerWallet: {fileID: 3116721866386683039}
   _playerMovement: {fileID: 5053414974455030398}
   _playerInteract: {fileID: 554839085417424495}
-  _playerBobbing: {fileID: 2560390118497044483}
---- !u!114 &3116721866386683039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4639566974258648255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09910e0263c40134da57b86c545f29eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerWallet
 --- !u!114 &8653209756455517970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -396,9 +361,6 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _isTicking: 1
-  _defaultHunger: 100
-  _defaultForce: 100
-  _defaultMoney: 1000
 --- !u!1 &8602033189519112821
 GameObject:
   m_ObjectHideFlags: 0

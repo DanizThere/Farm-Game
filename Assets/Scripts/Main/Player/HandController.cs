@@ -112,8 +112,8 @@ public class HandController : MonoBehaviour
         else
             _currentItemObject = Instantiate(item);
 
-        _currentItemObject.gameObject.SetActive(true);
         _currentItemObject.OnPickup(this);
+        _currentItemObject.gameObject.SetActive(true);
         _currentItemObject.transform.SetParent(_slotTransform);
         _currentItemObject.SetPositionAndRotation(0);
         
@@ -304,7 +304,7 @@ public class HandController : MonoBehaviour
         return isGrabbing;
     }
 
-    public void Eat(float saturation, FoodType foodType)
+    public void Eat(float saturation, string foodType)
     {
         _player.Eat(saturation, foodType);
     }

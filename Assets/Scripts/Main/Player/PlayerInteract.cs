@@ -10,6 +10,13 @@ public class PlayerInteract : MonoBehaviour
     private float _interactDistance;
     private OutlineInteractor _interactor;
 
+    private void OnDestroy()
+    {
+        _interactor = null;
+        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<UIGameState>().OnUpdateEvent -= SecondDimensionInteract;
+        ServiceLocator.Instance.GetService<GameStateMachine>().GetState<OuterWorldGameState>().OnUpdateEvent -= ThirdDimensionInteract;
+    }
+
     public void Initialize(PlayerData data)
     {
         _cameraHandler = ServiceLocator.Instance.GetService<CameraHandler>();

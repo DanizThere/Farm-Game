@@ -16,10 +16,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float _xForceScale = 1f, _yForceScale = 1f;
 
 
-    [SerializeField] private PlayerWallet _playerWallet;
     [SerializeField] private PlayerMovement _playerMovement;
     [SerializeField] private PlayerInteract _playerInteract;
-    [SerializeField] private Bobbing _playerBobbing;
 
     private void Update()
     {
@@ -50,15 +48,12 @@ public class PlayerController : MonoBehaviour
     {
         _hands = hands;
 
-        _playerBobbing.Initialize(transforms);
-        _playerWallet.Load(data);
         _playerMovement.Initialize(_hands, data);
         _playerInteract.Initialize(data);
     }
 
     public void Save(ref PlayerData data)
     {
-        _playerWallet.Save(ref data);
     }
 
     public void SetPosition(Vector3 position)

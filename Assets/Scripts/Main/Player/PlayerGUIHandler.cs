@@ -3,18 +3,15 @@ using UnityEngine;
 public class PlayerGUIHandler : SLMonoBehaviour
 {
     private PlayerGUI _gui;
-    private TimeManager _timeManager;
+    private PauseService _pauseService;
     private InputHandler _inputHandler;
 
     protected override void SLStart()
     {
         base.SLStart();
 
-        _timeManager = ServiceLocator.Instance.GetService<TimeManager>() 
-            ?? throw new System.NullReferenceException();
-        _inputHandler = ServiceLocator.Instance.GetService<InputHandler>()
-            ?? throw new System.NullReferenceException();
-        _gui = ServiceLocator.Instance.GetService<ViewController>().Get<PlayerGUI>();
+        _pauseService = ServiceLocator.Instance.GetService<PauseService>();
+        _inputHandler = ServiceLocator.Instance.GetService<InputHandler>();
 
         _inputHandler.OnWatchEvent += ShowTime;
         _inputHandler.OnWatchReleasedEvent += HideTime;
@@ -22,6 +19,8 @@ public class PlayerGUIHandler : SLMonoBehaviour
 
     public void ShowTime()
     {
+        if (_pauseService.OnPause) return;
+
         var viewController = ServiceLocator.Instance.GetService<ViewController>();
         var go = Instantiate(viewController.Get<PlayerGUI>(), viewController.Canvas2D.transform);
 
@@ -32,6 +31,8 @@ public class PlayerGUIHandler : SLMonoBehaviour
 
     public void HideTime()
     {
+        if (_pauseService.OnPause) return;
+
         ServiceLocator.Instance.GetService<GameStateMachine>().SetState<OuterWorldGameState>();
 
         Destroy(_gui.gameObject);

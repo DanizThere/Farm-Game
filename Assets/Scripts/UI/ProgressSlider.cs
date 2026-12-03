@@ -11,7 +11,16 @@ public class ProgressSlider : View
     public void Setup(bool showText)
     {
         _text.gameObject.SetActive(showText);
-        _isActive.ValueChanged += _panel.SetActive;
+    }
+
+    public override void Hide()
+    {
+        _panel.SetActive(false);
+    }
+
+    public override void Show()
+    {
+        _panel.SetActive(true);
     }
 
     public void UpdateImage(float value)

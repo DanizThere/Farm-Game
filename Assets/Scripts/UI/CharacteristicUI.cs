@@ -6,11 +6,11 @@ public class CharacteristicUI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _moneyText;
     [SerializeField] private TextMeshProUGUI _strengthText;
     [SerializeField] private TextMeshProUGUI _hungerText;
-    private Player _player;
+    private PlayerService _player;
 
     private void Start()
     {
-        _player = FindAnyObjectByType<Player>();
+        _player = ServiceLocator.Instance.GetService<PlayerService>();
     }
 
     private void Update()

@@ -44,3 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe7cf00fae097ba48b407835355a2d4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneService
+  _gameSceneNames:
+  - CartScene
+  - PlayerScene

@@ -17,15 +17,19 @@ public class HandSlot : SLMonoBehaviour
         _inventory = inventory;
 
         _inventory.AddSlot(this);
-        SetItem(item, instanceId);
+        SetItem(item, instanceId, true);
     }
 
-    public void SetItem(Item item, string instanceId = null)
+    public void SetItem(Item item, string instanceId = null, bool fromInventory = false)
     {
         if (item == null)
         {
             print("Item is null");
             return;
+        }
+        if (fromInventory)
+        {
+            SetItemObject(item.Prefab.GetComponent<ItemObject>());
         }
         InstanceId = instanceId;
         _currentItem = item;

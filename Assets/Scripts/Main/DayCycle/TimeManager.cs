@@ -4,11 +4,13 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-public class TimeManager : MonoBehaviour, IService, IFreezeable
+public class TimeManager : MonoBehaviour, IService, IPauseable
 {
     public float DayProgress => (float)_timeService.CurrentTime.TimeOfDay.TotalSeconds / 86400f;
     public DateTime CurrentTime => _timeService.CurrentTime;
     public DayStage CurrentStage => _timeService.CurrentDayStage;
+
+    public float TimeScale { get; set; } = 1f;
 
     public event Action OnChangeStage
     {
@@ -61,11 +63,8 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
     [SerializeField] private float _radius = 100f;
 
     private ColorAdjustments _colorAdjustments;
-    private Light _currentLight;
 
     private TimeService _timeService;
-
-    private float _timeScale = 1f;
     private bool _isTicking = true;
 
     private void Update()
@@ -79,7 +78,7 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
 
     public void SetTimeScale(float timeScale)
     {
-        _timeScale = timeScale;
+        TimeScale = timeScale;
     }
 
     public void Setup(TimeSerialize timeSerialize = null)
@@ -146,8 +145,7 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
     private void UpdateTimeOfDay()
     {
         if (!_isTicking) return;
-        print(_timeService);
-        _timeService.UpdateTime(Time.deltaTime * _timeScale, false);
+        _timeService.UpdateTime(Time.deltaTime * TimeScale, false);
     }
 
     private void RotateSun()
@@ -192,5 +190,10 @@ public class TimeManager : MonoBehaviour, IService, IFreezeable
         }
         if (_volume != null)
             _volume.profile.TryGet(out _colorAdjustments);
+    }
+
+    public void ResetTimeScale()
+    {
+        TimeScale = 1f;
     }
 }
