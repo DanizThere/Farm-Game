@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -97,13 +97,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: NameBoxBackground
+      name: icons-leaves2_0
       rect:
         serializedVersion: 2
-        x: 46
-        y: 1794
-        width: 1054
-        height: 214
+        x: 11
+        y: 448
+        width: 265
+        height: 55
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -112,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7615cf0bd541bf744b0926edeb528c6e
-      internalID: -486223380
+      spriteID: 16333d34cf8932c4f86017f435fc5c83
+      internalID: 618718585
       vertices: []
       indices: 
       edges: []
@@ -122,10 +122,10 @@ TextureImporter:
       name: icons-leaves2_1
       rect:
         serializedVersion: 2
-        x: 1117
-        y: 1794
-        width: 214
-        height: 213
+        x: 279
+        y: 448
+        width: 54
+        height: 54
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -134,20 +134,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 90eb3df90ceb56d41b1af34f650c3b1d
+      spriteID: c7ea971c876998a47be28e50dfd6a123
       internalID: -1724245802
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: TextBoxBackground
+      name: icons-leaves2_2
       rect:
         serializedVersion: 2
-        x: 46
-        y: 1218
-        width: 1054
-        height: 534
+        x: 11
+        y: 304
+        width: 265
+        height: 134
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -156,20 +156,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2901cf3c3c75bf44a4ded591940ef8b
-      internalID: 592184858
+      spriteID: f9bfe676d4acf264db7f0cbcfb405660
+      internalID: -780102272
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Slider-Foreground
+      name: icons-leaves2_3
       rect:
         serializedVersion: 2
-        x: 1118
-        y: 1518
-        width: 462
-        height: 232
+        x: 279
+        y: 379
+        width: 117
+        height: 59
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -178,20 +178,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f6023050f1808664582cdbd1a59b629a
-      internalID: -937692625
+      spriteID: 9a4f5088534c706499ba5d9ea7820aa3
+      internalID: -987546593
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Slider-Background
+      name: icons-leaves2_4
       rect:
         serializedVersion: 2
-        x: 1118
-        y: 1258
-        width: 462
-        height: 232
+        x: 279
+        y: 314
+        width: 117
+        height: 59
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -200,20 +200,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d321109b3eb38e2438c794f82737dafa
-      internalID: 1509566735
+      spriteID: e5d312bdb1a5918469d00f0e1b0693b8
+      internalID: -994560174
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Default-Button
+      name: icons-leaves2_5
       rect:
         serializedVersion: 2
-        x: 47
-        y: 881
-        width: 1052
-        height: 298
+        x: 11
+        y: 219
+        width: 265
+        height: 77
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -222,20 +222,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9b24a45849c01a9428ca2b95030c3a27
-      internalID: -904193277
+      spriteID: 413ac524cd4ba0a4f90ff22b578c8cc7
+      internalID: -349417522
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Yellow-Button
+      name: icons-leaves2_6
       rect:
         serializedVersion: 2
-        x: 47
-        y: 541
-        width: 1052
-        height: 298
+        x: 11
+        y: 135
+        width: 265
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -244,20 +244,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3386add1b07633c48b9642c1f61121af
-      internalID: 315409323
+      spriteID: 1c3aba32b4c0c234b99163f5949c14aa
+      internalID: -403701480
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Red-Button
+      name: icons-leaves2_7
       rect:
         serializedVersion: 2
-        x: 47
-        y: 189
-        width: 1052
-        height: 298
+        x: 11
+        y: 47
+        width: 265
+        height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -266,8 +266,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 029e7272373dfc14ea5f94357970b767
-      internalID: 875721170
+      spriteID: b131a5cac6547484aa6f59dc7582cbf3
+      internalID: -1296877874
       vertices: []
       indices: 
       edges: []
@@ -290,14 +290,14 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":true,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Default-Button: -904193277
-      NameBoxBackground: -486223380
-      Red-Button: 875721170
-      Slider-Background: 1509566735
-      Slider-Foreground: -937692625
-      TextBoxBackground: 592184858
-      Yellow-Button: 315409323
+      icons-leaves2_0: 618718585
       icons-leaves2_1: -1724245802
+      icons-leaves2_2: -780102272
+      icons-leaves2_3: -987546593
+      icons-leaves2_4: -994560174
+      icons-leaves2_5: -349417522
+      icons-leaves2_6: -403701480
+      icons-leaves2_7: -1296877874
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -19,8 +19,11 @@ public class PlayerService : IService
     private float _force;
     private float _money;
 
-    public PlayerService(float hunger = 0, float force = 0, float money = 0)
+    private float _eval;
+
+    public PlayerService(float valEval = 100, float hunger = 0, float force = 0, float money = 0)
     {
+        _eval = valEval;
         _hunger = hunger <= 0 ? _defaultHunger : hunger;
         _force = force <= 0 ? _defaultForce : force;
         _money = money;
@@ -42,7 +45,7 @@ public class PlayerService : IService
             _foodQuery.Dequeue();
         }
 
-        var val = Time.deltaTime * 10;
+        var val = Time.deltaTime * _eval;
 
         _hunger = Mathf.Clamp(_hunger - val, 0f, 100f);
         _force = Mathf.Clamp(_force - val * ((100 - _hunger) / 100), 0f, 100f);

@@ -61,6 +61,15 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
     [SerializeField] private Volume _volume;
 
     [SerializeField] private float _radius = 100f;
+    [SerializeField] private bool _shouldStopAfterChangeDayStage = false;
+
+    [SerializeField] private Material _morningSkybox;
+    [SerializeField] private Material _daySkybox;
+    [SerializeField] private Material _eveningSkybox;
+    [SerializeField] private Material _nightSkybox;
+
+    private Material _currentMaterial;
+    private Material _nextMaterial;
 
     private ColorAdjustments _colorAdjustments;
 
@@ -74,6 +83,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
         UpdateTimeOfDay();
         RotateSun();
         UpdateLightSettings();
+        UpdateSkybox();
     }
 
     public void SetTimeScale(float timeScale)
@@ -96,13 +106,109 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
 
         _timeService = new(timeSerialize == null ? _timeSettings : timeSettings);
         GetVolume();
+        SetSkybox();
 
-        OnChangeStage += () => SetUpdateTime(false);
+        OnChangeStage += () =>
+        {
+            switch (CurrentStage)
+            {
+                case DayStage.Morning:
+                    _currentMaterial = _morningSkybox;
+                    _nextMaterial = _daySkybox;
+                    break;
+                case DayStage.Day:
+                    _currentMaterial = _daySkybox;
+                    _nextMaterial = _eveningSkybox;
+                    break;
+                case DayStage.Evening:
+                    _currentMaterial = _eveningSkybox;
+                    _nextMaterial = _nightSkybox;
+                    break;
+                case DayStage.Night:
+                    _currentMaterial = _nightSkybox;
+                    _nextMaterial = _morningSkybox;
+                    break;
+            }
+
+
+            if (_shouldStopAfterChangeDayStage)
+            {
+                SetUpdateTime(false);
+            }
+        };
     }
 
     public void EnableTick()
     {
         SetUpdateTime(true);
+    }
+
+    private void UpdateSkybox()
+    {
+        float t = GetStageProgress01(CurrentStage);
+
+        RenderSettings.skybox.Lerp(_currentMaterial, _nextMaterial, t);
+        DynamicGI.UpdateEnvironment();
+    }
+
+    private float GetStageProgress01(DayStage stage)
+    {
+        float now = DayProgress; // 0..1, доля суток
+
+        var (start, end) = GetStageBounds(stage);
+
+        // Обработка перехода через полночь (Night: start > end)
+        if (end <= start)
+            end += 1f;
+
+        float localNow = now;
+        if (localNow < start) localNow += 1f; // если мы «после полуночи», сдвигаем
+
+        float length = end - start;
+        if (length <= 0f) return 0f;
+
+        return Mathf.Clamp01((localNow - start) / length);
+    }
+
+    private (float start, float end) GetStageBounds(DayStage stage)
+    {
+        float sunrise = _timeSettings.SunriseHour / 24f;
+        float sunStay = _timeSettings.SunStayHour / 24f;
+        float sunset = _timeSettings.SunsetHour / 24f;
+
+        return stage switch
+        {
+            DayStage.Morning => (0, sunrise),
+            DayStage.Day => (sunrise, sunStay),
+            DayStage.Evening => (sunStay, sunset),
+            DayStage.Night => (sunset, 1),   // end < start не будет, но localNow покроет
+            _ => (0f, 1f)
+        };
+    }
+
+    private void SetSkybox()
+    {
+        switch (CurrentStage)
+        {
+            case DayStage.Morning:
+                _currentMaterial = _morningSkybox;
+                _nextMaterial = _daySkybox;
+                break;
+            case DayStage.Day:
+                _currentMaterial = _daySkybox;
+                _nextMaterial = _eveningSkybox;
+                break;
+            case DayStage.Evening:
+                _currentMaterial = _eveningSkybox;
+                _nextMaterial = _nightSkybox;
+                break;
+            case DayStage.Night:
+                _currentMaterial = _nightSkybox;
+                _nextMaterial = _morningSkybox;
+                break;
+        }
+
+        RenderSettings.skybox = _currentMaterial;
     }
 
     private void SetUpdateTime(bool set)
@@ -178,6 +284,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
 
     public void GetVolume()
     {
+        RenderSettings.sun = _sun;
         var allVolumes = FindObjectsByType<Volume>();
 
         foreach (var vol in allVolumes)
