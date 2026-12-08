@@ -254,32 +254,13 @@ MonoBehaviour:
   _prefab: {fileID: 6831098968825225629, guid: cbabafd8b0d5e624fbc13f944e074450, type: 3}
   _fetus: {fileID: 1907301081572184959, guid: be2158dfd9d2afe46b785f6e18b0986a, type: 3}
   _onSlapSound: {fileID: 5644991101390165108}
-  _seedsEvaluation:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 2
-      outSlope: 2
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _growStage: 4
+  _startStage: 0
+  _mutliplyingChance: 0.5
   _defaultScale: 0.3
   _isTick: 1
+  _requiredStageToBehaviouring: 3
+  _dirt: {fileID: 0}
 --- !u!114 &4948862752648844706
 MonoBehaviour:
   m_ObjectHideFlags: 0

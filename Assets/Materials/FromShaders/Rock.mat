@@ -100,15 +100,15 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _MainNoiseScale: 34.8
-    - _MainNoiseStep: 0.51
+    - _MainNoiseScale: 120.7
+    - _MainNoiseStep: 0.52
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _SecondaryNoiseScale: 33.6
+    - _SecondaryNoiseScale: 160.2
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

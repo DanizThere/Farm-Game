@@ -105,9 +105,9 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _CloudAlpha: 3
-    - _CloudPower: 0.3
-    - _CloudsScale: 0.2
+    - _CloudAlpha: 2.56
+    - _CloudPower: 0.39
+    - _CloudsScale: 0.1
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -137,7 +137,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _CloudColor: {r: 2.8788, g: 2.8788, b: 2.8788, a: 1}
+    - _CloudColor: {r: 2, g: 2, b: 2, a: 1}
     - _CloudSpeed: {r: -1, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DistortionSpeed: {r: -1, g: 0, b: 0, a: 0}

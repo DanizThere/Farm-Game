@@ -103,6 +103,31 @@ public class TimeService
         return Mathf.Lerp(startDegree, startDegree + 180, (float)percentage);
     }
 
+    public float CalculateMoonAngle()
+    {
+        var isNight = CurrentDayStage == DayStage.Night || CurrentDayStage == DayStage.Morning;
+        var startDegree = isNight ? 0 : 180;
+        var start = isNight ? _sunsetTime : _sunriseTime;
+        var end = isNight ? _sunriseTime : _sunsetTime;
+
+        var totalTime = CalculateDifference(start, end);
+        var elapsedTime = CalculateDifference(start, _currentTime.TimeOfDay);
+
+        var percentage = elapsedTime.TotalMinutes / totalTime.TotalMinutes;
+        return Mathf.Lerp(startDegree, startDegree + 180, (float)percentage);
+    }
+
+    public Vector3 CalculateMoonPosition(float radius)
+    {
+        float angleDeg = CalculateMoonAngle();
+        float angleRad = angleDeg * Mathf.Deg2Rad;
+
+        float x = Mathf.Cos(angleRad) * radius;
+        float y = Mathf.Sin(angleRad) * radius;
+
+        return new Vector3(x, y, 0f);
+    } 
+
     public Vector3 CalculateSunPosition(float radius)
     {
         float angleDeg = CalculateSunAngle();

@@ -76,14 +76,19 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
     private TimeService _timeService;
     private bool _isTicking = true;
 
+    private Transform _player;
+
+
     private void Update()
     {
         if (_timeService == null) return;
 
         UpdateTimeOfDay();
-        RotateSun();
         UpdateLightSettings();
         UpdateSkybox();
+
+        if (_player == null) return;
+        RotateSunAndMoon();
     }
 
     public void SetTimeScale(float timeScale)
@@ -107,6 +112,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
         _timeService = new(timeSerialize == null ? _timeSettings : timeSettings);
         GetVolume();
         SetSkybox();
+        GetPlayer();
 
         OnChangeStage += () =>
         {
@@ -188,6 +194,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
 
     private void SetSkybox()
     {
+        RenderSettings.sun = _sun;
         switch (CurrentStage)
         {
             case DayStage.Morning:
@@ -205,6 +212,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
             case DayStage.Night:
                 _currentMaterial = _nightSkybox;
                 _nextMaterial = _morningSkybox;
+                RenderSettings.sun = _moon;
                 break;
         }
 
@@ -254,12 +262,22 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
         _timeService.UpdateTime(Time.deltaTime * TimeScale, false);
     }
 
-    private void RotateSun()
+    private void RotateSunAndMoon()
     {
-        var rotation = _timeService.CalculateSunAngle();
-        var position = _timeService.CalculateSunPosition(_radius);
-        _sun.transform.rotation = Quaternion.AngleAxis(rotation, Vector3.right);
-        _sun.transform.position = position;
+        var playerPosition = _player.position;
+        playerPosition.z = 0;
+
+        var sunRotation = _timeService.CalculateSunAngle();
+        var sunPosition = _timeService.CalculateSunPosition(_radius) + playerPosition;
+
+        var moonRotation = _timeService.CalculateMoonAngle();
+        var moonPosition = _timeService.CalculateMoonPosition(_radius) + playerPosition;
+
+        _sun.transform.SetPositionAndRotation(sunPosition, 
+            Quaternion.AngleAxis(sunRotation, Vector3.right));
+
+        _moon.transform.SetPositionAndRotation(moonPosition,
+            Quaternion.AngleAxis(moonRotation, Vector3.right));
     }
 
     public void Save(ref TimeSerialize timeSerialize)
@@ -284,7 +302,6 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
 
     public void GetVolume()
     {
-        RenderSettings.sun = _sun;
         var allVolumes = FindObjectsByType<Volume>();
 
         foreach (var vol in allVolumes)
@@ -297,6 +314,11 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
         }
         if (_volume != null)
             _volume.profile.TryGet(out _colorAdjustments);
+    }
+
+    public void GetPlayer()
+    {
+        _player = FindAnyObjectByType<Player>().transform;
     }
 
     public void ResetTimeScale()

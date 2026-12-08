@@ -69,6 +69,7 @@ public class SaveHandler : MonoBehaviour
         _items.Load(data.Objects);
         _recipeService.AddUnlocked(data.UnlockedRecipes);
         _timeService.GetVolume();
+        _timeService.GetPlayer();
 
         if (_sceneService.HasPreviousScene()) return;
         
