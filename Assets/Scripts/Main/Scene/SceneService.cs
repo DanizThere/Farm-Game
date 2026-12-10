@@ -17,9 +17,15 @@ public class SceneService : MonoBehaviour, IService
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    void OnDestroy()
+    private void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    public void SetSceneName(string sceneName)
+    {
+        if (!_gameSceneNames.Contains(sceneName)) return;
+        PreviousSceneName = sceneName;
     }
 
     public bool HasPreviousScene()
@@ -35,6 +41,13 @@ public class SceneService : MonoBehaviour, IService
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         GetFading();
+    }
+
+    public void LoadSceneToGameplay()
+    {
+        if (string.IsNullOrEmpty(PreviousSceneName)) return;
+
+        LoadScene(PreviousSceneName);
     }
 
     public void LoadScene(string sceneName)

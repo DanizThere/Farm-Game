@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlantStageConfig", menuName = "Plant/PlantStageConfig")]
 public class PlantStageConfig : ScriptableObject
@@ -10,4 +11,6 @@ public class PlantStageConfig : ScriptableObject
     public float ImmunityDecayValue = 10f;
 
     public DialogueOption[] Options;
+
+    public List<OnChangeStageEvent> OnChangeEvents = new();
 }

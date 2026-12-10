@@ -24,7 +24,7 @@ RenderSettings:
   m_AmbientEquatorColor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 1}
   m_AmbientGroundColor: {r: 1, g: 1, b: 1, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 3
+  m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.8867924, g: 0.701068, b: 0.88238615, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: 5c57bb9da366e944a8f4ae9be4f413ec, type: 2}
   m_HaloStrength: 0.5
@@ -611,56 +611,6 @@ MonoBehaviour:
   _defaultColor: {r: 0, g: 0, b: 0, a: 1}
   _interactColor: {r: 1, g: 1, b: 1, a: 1}
   _defaultOutline: 1.02
---- !u!1 &569992358
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 569992360}
-  - component: {fileID: 569992359}
-  m_Layer: 0
-  m_Name: DirtGenerator
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &569992359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 569992358}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e6a7ab19aea99940bb5f40d56b0ebcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DirtController
-  _parent: {fileID: 0}
-  _dirtVariable:
-  - Dirt: {fileID: 687477254797734847, guid: a4a39c6638c9f9240b0320b9bf74ec9b, type: 3}
-    Rate: 1
-  _maxWidth: 100
-  _maxLength: 100
---- !u!4 &569992360
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 569992358}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.42351, y: 1, z: 3.6824}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1064649886}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &589248239
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2000,8 +1950,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 569992360}
-  - {fileID: 1348590885}
   - {fileID: 1750464468}
   - {fileID: 1774561576}
   m_Father: {fileID: 0}
@@ -77631,148 +77579,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1348590884
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1348590885}
-  - component: {fileID: 1348590886}
-  - component: {fileID: 1348590887}
-  m_Layer: 6
-  m_Name: InventoryHandler
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1348590885
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1348590884}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1064649886}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1348590886
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1348590884}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 02f555db1fa65ad47b63f254e0a1f405, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryHandler
---- !u!82 &1348590887
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1348590884}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 4357295305495220057, guid: 230490d49d37a9546841774a39fb36a4, type: 2}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f86377382ff957844a48af901985d074, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 0.4
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!1 &1390773568 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5148817236446094103, guid: a648cce6f238a774fa29b5c39d1773c0, type: 3}
@@ -78129,7 +77935,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 246881957b291da4caa18efe40eb67e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelEntryPoint
-  _dirtController: {fileID: 569992359}
+  _dirtController: {fileID: 0}
   _playerInitializer: {fileID: 1663914700}
   _saveHandler: {fileID: 1663914701}
   _toggleToDependingMusic: 1
@@ -78163,32 +77969,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd3443eaa6751304391756bf738bdad8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveHandler
-  _initData:
-    Inventory:
-    - Item: {fileID: 11400000, guid: 1778aa5b430f5274a87211c9bf5c62d0, type: 2}
-      Position: {x: 1, y: 0}
-      Durability: 0
-      Id: a25c5e2e-eee4-43da-90ca-93cce803cbf2
-    - Item: {fileID: 11400000, guid: 51b27aa1ed3148045aa51c5262c4e097, type: 2}
-      Position: {x: 0.6, y: 0.5}
-      Durability: 0
-      Id: 4d748197-f8f7-47b3-86c1-faeec2ec3c5a
-    - Item: {fileID: 11400000, guid: 51b27aa1ed3148045aa51c5262c4e097, type: 2}
-      Position: {x: 0.7, y: 0.5}
-      Durability: 0
-      Id: 8381c098-9df4-40fd-b58a-f8fc485c8dcf
-    Time: {fileID: 11400000, guid: 3c9d3c257ab229444a2480d55964d77e, type: 2}
-    Objects: []
-    Dialogues: []
-    Player:
-      MoveSpeed: 6
-      RunSpeed: 12
-      JumpForce: 0.1
-      Money: 1000
-      HandDistance: 5
-    PlayerStartPosition: {x: 8.05269, y: 1, z: -5.70199}
-    UnlockedRecipes:
-    - {fileID: 11400000, guid: 1c3e4cfff9933a445a8e75a9bc583738, type: 2}
+  _initData: {fileID: 0}
   _items: {fileID: 1663914702}
   _saveOnQuit: 0
 --- !u!114 &1663914702

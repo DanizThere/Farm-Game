@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class PhysicObject : MonoBehaviour, ISelectable, ICartLoadable
+public class PhysicObject : MonoBehaviour, ICartLoadable
 {
     public float CurrentWeight => _currentWeight;
 
@@ -147,18 +147,6 @@ public class PhysicObject : MonoBehaviour, ISelectable, ICartLoadable
         }
 
         _emitProgress += Time.deltaTime;
-    }
-
-    public bool CanSelect()
-    {
-        var hands = FindObjectsByType<HandController>();
-
-        return hands.Any(x => !x.IsEffortOrObjectBusy);
-    }
-
-    public bool CanGrab()
-    {
-        return _canGrab;
     }
 
     public virtual void OnLoaded(CartObject cart)

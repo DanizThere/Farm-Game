@@ -1,10 +1,9 @@
 using System;
 using UnityEngine;
 
-public class PlantRagdollPart : MonoBehaviour, ISlappable
+public class PlantRagdollPart : MonoBehaviour
 {
     public RagdollPart RagdollPart = RagdollPart.Default;
-    [SerializeField] private float _hitForce = 1f;
     private Plant _plant;
     private Rigidbody _rb;
 
@@ -22,13 +21,6 @@ public class PlantRagdollPart : MonoBehaviour, ISlappable
     public void Disable()
     {
         _rb.isKinematic = true;
-    }
-
-    public void Slap()
-    {
-        var direction = ServiceLocator.Instance.GetService<CameraHandler>().GetDirection() - transform.position;
-        _plant.Slap(RagdollPart, _hitForce);
-        _rb.AddForceAtPosition(direction * _hitForce, transform.position, ForceMode.Impulse);
     }
 
     public Plant GetPlant()

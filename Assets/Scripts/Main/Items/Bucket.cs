@@ -11,9 +11,9 @@ public class Bucket : ToolItemObject
 
     private ToolItem _toolItem;
 
-    protected override void SLStart()
+    protected override void OnStart()
     {
-        base.SLStart();
+        base.OnStart();
         _bucketWaterbox.Initialize(this);
 
         if(_item is ToolItem tool)
@@ -26,7 +26,7 @@ public class Bucket : ToolItemObject
         _volume = 10f;
     }
 
-    protected override void SLUpdate()
+    protected override void OnUpdate()
     {
         _bucketWaterbox.AllowUse(_allowUse && _volume > 0f);
         if (!_allowUse || _volume < 0f) return;
@@ -41,12 +41,6 @@ public class Bucket : ToolItemObject
         _inventory.ChangeItemWithDurability(_slotIndex, _volume);
         base.HideItem(callback);
     }
-
-    public override void ShowItem()
-    {
-        base.ShowItem();
-    }
-
     public override void StopUse()
     {
         _allowUse = false;
@@ -61,15 +55,5 @@ public class Bucket : ToolItemObject
     {
         _volume += value;
         _volume = Mathf.Clamp(_volume, 0, _toolItem.MaxDurability);
-    }
-
-    public override void OnThrow()
-    {
-        base.OnThrow();
-    }
-
-    public override void OnPickup(HandController handController)
-    {
-        base.OnPickup(handController);
     }
 }

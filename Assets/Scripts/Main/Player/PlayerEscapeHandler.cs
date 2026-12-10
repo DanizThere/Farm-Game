@@ -11,28 +11,35 @@
         _viewController = ServiceLocator.Instance.GetService<ViewController>();
         _pauseService = ServiceLocator.Instance.GetService<PauseService>();
 
-        _inputHandler.OnEscapeEvent += () =>
+        _inputHandler.OnEscapeEvent += HandleEscape;
+    }
+
+    private void OnDestroy()
+    {
+        _inputHandler.OnEscapeEvent -= HandleEscape;
+    }
+
+    private void HandleEscape()
+    {
+        var view = _viewController.GetCurrentView();
+
+        if (view == null)
         {
-            var view = _viewController.GetCurrentView();
+            _pauseService.Toggle(true);
+            var prefab = _viewController.Get<PauseView>();
+            var instance = Instantiate(prefab, _viewController.Canvas2D.transform);
+            _viewController.SetCurrentView(instance);
 
-            if (view == null)
-            {
-                _pauseService.Toggle(true);
-                var prefab = _viewController.Get<PauseView>();
-                var instance = Instantiate(prefab, _viewController.Canvas2D.transform);
-                _viewController.SetCurrentView(instance);
+            ServiceLocator.Instance.GetService<GameStateMachine>().SetState<UIGameState>();
 
-                ServiceLocator.Instance.GetService<GameStateMachine>().SetState<UIGameState>();
+            return;
+        }
 
-                return;
-            }
-            
-            if(view is PauseView)
-            {
-                _pauseService.Toggle(false);
-            }
-            _viewController.ClearCurrentView();
-            ServiceLocator.Instance.GetService<GameStateMachine>().SetState<OuterWorldGameState>();
-        };
+        if (view is PauseView)
+        {
+            _pauseService.Toggle(false);
+        }
+        _viewController.ClearCurrentView();
+        ServiceLocator.Instance.GetService<GameStateMachine>().SetState<OuterWorldGameState>();
     }
 }

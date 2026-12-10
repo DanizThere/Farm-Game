@@ -10,5 +10,6 @@ public class GameData
     public DialogueSerialize Dialogues = new();
     public PlayerData Player = new();
     public Vector3Serialize PlayerPosition = new();
+    public string SceneName;
     public List<string> UnlockedRecipes = new();
 }

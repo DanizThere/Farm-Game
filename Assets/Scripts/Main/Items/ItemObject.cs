@@ -2,7 +2,7 @@ using Assets.Scripts.Extenisions;
 using System;
 using UnityEngine;
 
-public abstract class ItemObject : DefaultSelectable, ISaveableObject
+public abstract class ItemObject : MonoBehaviour, ISaveableObject
 {
     public System.Action OnDestroyAction = delegate { };
 
@@ -48,13 +48,26 @@ public abstract class ItemObject : DefaultSelectable, ISaveableObject
         OnDestroyAction?.Invoke();
     }
 
-    protected override void SLStart()
+    private void Start()
     {
-        base.SLStart();
+        OnStart();
+    }
 
+    private void Update()
+    {
+        OnUpdate();
+    }
+
+    protected virtual void OnStart()
+    {
         _gameDbContext = ServiceLocator.Instance.GetService<GameDbContext>() ??
             throw new System.NullReferenceException();
         _cameraHandler = ServiceLocator.Instance.GetService<CameraHandler>();
+    }
+
+    protected virtual void OnUpdate()
+    {
+
     }
 
     protected virtual string GetExtraData()

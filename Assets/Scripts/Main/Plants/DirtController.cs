@@ -14,6 +14,7 @@ public class DirtController : MonoBehaviour
 
     public void CreateDirt(int maxWidth, int maxLength)
     {
+        var timeManager = ServiceLocator.Instance.GetService<TimeManager>();
         var places = FindObjectsByType<DigablePlace>();
 
         foreach(var dirt in _dirt)
@@ -32,7 +33,7 @@ public class DirtController : MonoBehaviour
                 var dirt = GetRandomDirt();
 
                 var dirtGO = Instantiate(dirt);
-                dirtGO.InitializePosition(i, j);
+                dirtGO.InitializePosition(i, j, inArea.transform.position.y, timeManager);
                 dirtGO.transform.SetParent(_parent);
 
                 _dirt.Add(dirtGO);

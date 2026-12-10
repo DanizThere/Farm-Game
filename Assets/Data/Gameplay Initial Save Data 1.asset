@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: accc42d9cd2a9ac44bc58b0df251149e, type: 3}
+  m_Name: Gameplay Initial Save Data 1
+  m_EditorClassIdentifier: Assembly-CSharp::InitData
+  Inventory:
+  - Item: {fileID: 11400000, guid: 51b27aa1ed3148045aa51c5262c4e097, type: 2}
+    Position: {x: 0.5, y: 0.5}
+    Durability: 0
+    Id: df98b766-14af-4200-bb3c-40389693dac7
+  - Item: {fileID: 11400000, guid: 1778aa5b430f5274a87211c9bf5c62d0, type: 2}
+    Position: {x: 0.6, y: 0.5}
+    Durability: 0
+    Id: aa897516-e328-4dfe-8948-114a2664fbfb
+  - Item: {fileID: 11400000, guid: 1778aa5b430f5274a87211c9bf5c62d0, type: 2}
+    Position: {x: 0.7, y: 0.5}
+    Durability: 0
+    Id: 396588de-2884-4d54-ac30-17f459efda04
+  Time: {fileID: 11400000, guid: 3c9d3c257ab229444a2480d55964d77e, type: 2}
+  Objects: []
+  Dialogues:
+  - {fileID: 11400000, guid: d30e938261c953b40b964e9308b00098, type: 2}
+  - {fileID: 11400000, guid: 6094fbd0d4d3ce74c94eb5ce6ec611db, type: 2}
+  Player:
+    MoveSpeed: 15
+    RunSpeed: 20
+    JumpForce: 0.1
+    Money: 0
+    HandDistance: 5
+  StartSceneName: PlayerScene
+  PlayerStartPosition: {x: 53.2, y: 13.75, z: 20.1}
+  UnlockedRecipes:
+  - {fileID: 11400000, guid: 1c3e4cfff9933a445a8e75a9bc583738, type: 2}

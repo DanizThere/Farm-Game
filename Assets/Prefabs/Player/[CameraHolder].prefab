@@ -557,6 +557,7 @@ GameObject:
   - component: {fileID: 863456216782465892}
   - component: {fileID: 8267620062163888076}
   - component: {fileID: 6368555787928094492}
+  - component: {fileID: 7751868718571162085}
   m_Layer: 0
   m_Name: '[CameraHolder]'
   m_TagString: Untagged
@@ -623,3 +624,16 @@ MonoBehaviour:
   _bobbing: {fileID: 4193459591396664673}
   _camera: {fileID: 8807762679645382622}
   _cameraMovement: {fileID: 447724490887675106}
+--- !u!114 &7751868718571162085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8284122270525620160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3041790aa012a044b6efa005fcbbea1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFog
+  _fogStartOffset: 80

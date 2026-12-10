@@ -80,7 +80,7 @@ public class CraftTable : MonoBehaviour, IInteractable
         SetupRecipes();
 
         var viewController = ServiceLocator.Instance.GetService<ViewController>();
-        var ui = viewController.Get<CraftTableUI>();
+        var ui = viewController.Get<CraftTableView>();
 
         var instance = Instantiate(ui, viewController.Canvas2D.transform);
         instance.Construct(this);

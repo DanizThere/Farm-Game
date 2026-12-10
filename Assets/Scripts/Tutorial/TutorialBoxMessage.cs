@@ -1,11 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 [RequireComponent(typeof(BoxCollider))]
 public class TutorialBoxMessage : SLMonoBehaviour
 {
-    private TutorialBoxUI _tutorialBoxUI;
-    [SerializeField] private string _message;
+    private TutorialBoxView _tutorialBoxUI;
+    [SerializeField] private LocalizedString _message;
     private ViewController _viewController;
 
     protected override void SLStart()
@@ -19,10 +20,11 @@ public class TutorialBoxMessage : SLMonoBehaviour
     {
         if(other.TryGetComponent<PlayerController>(out _))
         {
-            var go = Instantiate(_viewController.Get<TutorialBoxUI>(), _viewController.Canvas2D.transform);
+            var go = Instantiate(_viewController.Get<TutorialBoxView>(), _viewController.Canvas2D.transform);
             _tutorialBoxUI = go;
 
-            _tutorialBoxUI.Setup(_message);
+            var translated = _message.GetLocalizedStringSafe();
+            _tutorialBoxUI.Setup(translated);
         }
     }
 

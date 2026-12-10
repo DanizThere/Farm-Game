@@ -16,7 +16,7 @@ public class Seed : ItemObject
         {
             if(hit.transform.TryGetComponent<Dirt>(out var dirt))
             {
-                dirt.PlacePlant(_plant, () =>
+                dirt.InstantiatePlant(_plant, () =>
                 {
                     _currentHand.ClearItem();
                 },

@@ -25,11 +25,6 @@ public class SocializeBehaviour : IActivity
     public void Exit(NPCSensor sensor)
     {
         if (_target == null) return;
-        var newRelation = Random.Range(-2, 2);
-
-        _owner.Character.PutRelationship(_target.Character.Id, newRelation);
-
-        _owner.Character.UpdateMood(ReactionTitle.OnTalking, newRelation);
     }
 
     public bool Tick(NPCSensor sensor, float deltaTime)

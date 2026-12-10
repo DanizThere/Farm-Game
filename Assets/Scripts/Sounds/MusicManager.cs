@@ -11,19 +11,28 @@ public class MusicManager : MonoBehaviour, IService
     private MusicTime _time;
     private TimeManager _timeManager;
     private bool _isPlaying = false;
+
+    private Coroutine _musicCoroutine;
+
     private void Start()
     {
         _timeManager = ServiceLocator.Instance.GetService<TimeManager>();
         _timeManager.OnSunset += () => _time = MusicTime.Night;
         _timeManager.OnSunrise += () => _time = MusicTime.Day;
 
-        //if (_playWithDepends)
-        //{
-        //    PlayMusicDependsOnDayTime();
-        //    return;
-        //}
+        if(_musicCoroutine != null)
+        {
+            _audioSource.Stop();
+            StopCoroutine(_musicCoroutine);
+        }
 
-        //PlayMusic();
+        if (_playWithDepends)
+        {
+            PlayMusicDependsOnDayTime();
+            return;
+        }
+
+        PlayMusic();
     }
 
     public void ToggleMusic(bool force = false)
@@ -35,7 +44,11 @@ public class MusicManager : MonoBehaviour, IService
         }
 
         _playWithDepends = !_playWithDepends;
-        StopAllCoroutines();
+        if (_musicCoroutine != null)
+        {
+            _audioSource.Stop();
+            StopCoroutine(_musicCoroutine);
+        }
         _isPlaying = true;
 
         if(_playWithDepends)
@@ -50,12 +63,12 @@ public class MusicManager : MonoBehaviour, IService
 
     public void PlayMusic()
     {
-        StartCoroutine(PlayMusicEnumerator());
+        _musicCoroutine = StartCoroutine(PlayMusicEnumerator());
     }
 
     public void PlayMusicDependsOnDayTime()
     {
-        StartCoroutine(PlayMusicDependsOnDayTimeEnumerator());
+        _musicCoroutine = StartCoroutine(PlayMusicDependsOnDayTimeEnumerator());
     }
 
     private IEnumerator PlayMusicDependsOnDayTimeEnumerator()

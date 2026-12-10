@@ -1,10 +1,17 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class DoorObject : DefaultSelectable, ISlappable
+public class DoorObject : MonoBehaviour, IInteractable
 {
     [SerializeField] private Door _door;
-    public void Slap()
+    private bool _isLocked = false;
+
+    public bool CanInteract()
+    {
+        return _isLocked;
+    }
+
+    public void OnInteract()
     {
         var player = FindAnyObjectByType<PlayerController>();
         if (player == null) return;
@@ -30,5 +37,10 @@ public class DoorObject : DefaultSelectable, ISlappable
         var direction = Mathf.Abs(side) < 0.001f ? 1f : Mathf.Sign(side);
 
         _door.Open(direction);
+    }
+
+    public void SetLock(bool islocked)
+    {
+        _isLocked = islocked;
     }
 }

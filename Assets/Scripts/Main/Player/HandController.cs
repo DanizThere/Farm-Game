@@ -251,16 +251,6 @@ public class HandController : MonoBehaviour
         OnHold();
     }
 
-    private void TrySlap(RaycastHit hit)
-    {
-        _audioSource.PlayOneShot(_swingSound);
-
-        if (hit.transform.TryGetComponent<ISlappable>(out var slappable))
-        {
-            slappable.Slap();
-        }
-    }
-
     private bool TryGetNPC(RaycastHit hit)
     {
         if (hit.transform.TryGetComponent<NPC>(out var npc))
@@ -291,13 +281,12 @@ public class HandController : MonoBehaviour
     {
         var isGrabbing = hit.transform.TryGetComponent<PhysicObject>(out _currentObject);
 
-        if (_currentObject != null && _currentObject.CanGrab())
+        if (_currentObject != null)
         {
             _currentObject.Grab(_handForce, _handler, this);
         }
         else
         {
-            TrySlap(hit);
             _inUpdateFollower.enabled = true;
         }
 

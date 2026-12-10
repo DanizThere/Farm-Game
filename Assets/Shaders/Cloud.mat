@@ -25,10 +25,9 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _ALPHATEST_ON
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_InvalidKeywords: []
+  m_LightmapFlags: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -97,7 +96,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AddPrecomputedVelocity: 0
-    - _AlphaClip: 0.5
+    - _AlphaClip: 0
     - _AlphaStep: 1
     - _AlphaToMask: 0
     - _Blend: 0
@@ -106,7 +105,7 @@ Material:
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _CloudAlpha: 2.56
-    - _CloudPower: 0.39
+    - _CloudPower: 0.22
     - _CloudsScale: 0.1
     - _Cull: 2
     - _Cutoff: 0.5
@@ -137,7 +136,7 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _CloudColor: {r: 2, g: 2, b: 2, a: 1}
+    - _CloudColor: {r: 1.2912972, g: 2.4886823, b: 2.1072795, a: 1}
     - _CloudSpeed: {r: -1, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DistortionSpeed: {r: -1, g: 0, b: 0, a: 0}

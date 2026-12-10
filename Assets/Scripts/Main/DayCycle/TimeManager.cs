@@ -50,6 +50,8 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
 
     [SerializeField] private TimeSettings _timeSettings;
 
+    [SerializeField] private ParticleSystem _stars;
+
     [SerializeField] private Light _sun;
     [SerializeField] private Light _moon;
 
@@ -121,6 +123,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
                 case DayStage.Morning:
                     _currentMaterial = _morningSkybox;
                     _nextMaterial = _daySkybox;
+                    _stars.Stop();
                     break;
                 case DayStage.Day:
                     _currentMaterial = _daySkybox;
@@ -133,6 +136,7 @@ public class TimeManager : MonoBehaviour, IService, IPauseable
                 case DayStage.Night:
                     _currentMaterial = _nightSkybox;
                     _nextMaterial = _morningSkybox;
+                    _stars.Play();
                     break;
             }
 

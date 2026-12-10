@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class BooleanInteractable : MonoBehaviour, ISlappable
+public class BooleanInteractable : MonoBehaviour, IInteractable
 {
     [SerializeField] private List<Switcher> _switchers = new();
     [SerializeField] private bool _isSlapped = false;
@@ -25,7 +25,7 @@ public class BooleanInteractable : MonoBehaviour, ISlappable
         }
     }
 
-    public void Slap()
+    public void OnInteract()
     {
         _isSlapped = !_isSlapped;
 
@@ -43,5 +43,10 @@ public class BooleanInteractable : MonoBehaviour, ISlappable
                 switcher.Deactivate();
             }
         }
+    }
+
+    public bool CanInteract()
+    {
+        return true;
     }
 }

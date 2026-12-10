@@ -1,15 +1,9 @@
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.AI;
-using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Character))]
 [RequireComponent(typeof(NPCSensor))]
 public class NPC : MonoBehaviour
 {
     public IActivity CurrentActivity => _currentActivity;
-    public Character Character => _character;
     public NPCSensor Sensor => _sensor;
 
     [SerializeField] private NPCSchedule _schedule;
@@ -20,7 +14,6 @@ public class NPC : MonoBehaviour
     protected AbstractWork _work;
 
     protected TimeManager _timeManager;
-    protected Character _character;
     protected NPCSensor _sensor;
 
     protected IActivity _currentActivity;
@@ -83,7 +76,6 @@ public class NPC : MonoBehaviour
     protected virtual void NPCAwake()
     {
         _idleTimer = Random.Range(0, _idleDuration);
-        _character = GetComponent<Character>();
         _sensor = GetComponent<NPCSensor>();
 
         _sensor.Initialize(this);

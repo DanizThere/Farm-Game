@@ -33,6 +33,11 @@ public class SaveHandler : MonoBehaviour
         _saveService.OnLoaded -= LoadData;
     }
 
+    public void LoadScene()
+    {
+        _sceneService.LoadSceneToGameplay();
+    }
+
     public void Initialize(PlayerInitializer player)
     {
         _player = player;
@@ -54,6 +59,7 @@ public class SaveHandler : MonoBehaviour
 
     public void SaveData()
     {
+        _saveService.Data.SceneName = _sceneName;
         _playerInventory.Save(_saveService.Data.Inventory);
         _timeService.Save(ref _saveService.Data.Time);
         _dbContext.SaveNodes(ref _saveService.Data.Dialogues.Ids);
@@ -65,6 +71,8 @@ public class SaveHandler : MonoBehaviour
 
     private void LoadData(GameData data)
     {
+        _sceneService.SetSceneName(data.SceneName);
+
         _player.Initialize(data.Player, data.PlayerPosition.ToVector());
         _items.Load(data.Objects);
         _recipeService.AddUnlocked(data.UnlockedRecipes);

@@ -8,7 +8,7 @@ public class InventoryController : SLMonoBehaviour, IService
     public Inventory Inventory => _inventory;
     [SerializeField] private Inventory _inventory;
     private List<HandSlot> _slots = new();
-    private InventoryUI _inventoryUI;
+    private InventoryView _inventoryUI;
 
     private GameStateMachine _gameStateMachine;
     private ViewController _viewController;
@@ -29,7 +29,7 @@ public class InventoryController : SLMonoBehaviour, IService
         _slots.Clear();
     }
 
-    public void OpenChest(ChestUI chestUI, InventoryUI inventoryUI)
+    public void OpenChest(ChestView chestUI, InventoryView inventoryUI)
     {
         _viewController.SetCurrentView(chestUI);
 
@@ -60,7 +60,7 @@ public class InventoryController : SLMonoBehaviour, IService
 
     private void ShowUI()
     {
-        _inventoryUI = Instantiate(_viewController.Get<InventoryUI>(), _viewController.Canvas2D.transform);
+        _inventoryUI = Instantiate(_viewController.Get<InventoryView>(), _viewController.Canvas2D.transform);
         _viewController.SetCurrentView(_inventoryUI);
         _inventoryUI.Setup(_inventory, _slots);
     }

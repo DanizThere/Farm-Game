@@ -13,12 +13,15 @@ public class SFXManager : MonoBehaviour, IService
         StopAllCoroutines();
     }
 
-    public void Play(Vector3 position, string id, float volume = 1f)
+    public void Play(Vector3 position, string id, float volume = 1f, bool is3D = false)
     {
+        //maybe object pool would be better
         var go = Instantiate(_prefab);
         var sfx = _sfxes.FirstOrDefault(x => x.Id == id);
-         
-        if(sfx != null)
+
+        go.spatialBlend = is3D ? 1 : 0;
+
+        if (sfx != null)
         {
             var clip = sfx.Clips.Random();
             if (clip == null) return;

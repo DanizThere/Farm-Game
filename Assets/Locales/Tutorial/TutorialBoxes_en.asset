@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: TutorialBoxes_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 54db3828355bd6a40b81a0e83e4f05c1, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 15422673305600
+    m_Localized: To move, use <color=red>WASD</color>, to rotate the camera, <color=red>rotate</color>
+      with the mouse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15422773968896
+    m_Localized: Press <color=red>LMB</color> for the left hand and <color=red>RMB</color>
+      for the right hand to interact with the surrounding world. You can interact
+      with people and objects that have an outline.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15422778163200
+    m_Localized: You can also jump and skip dialogs by pressing <color=red>Space</color>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15422778163201
+    m_Localized: Press <color=red>Tab</color> to view character stats. Drag your
+      mouse <color=red>all the way down</color> to fully expand the UI.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15422782357504
+    m_Localized: The <color=red>escape</color> key allows you to exit the UI and
+      pause the game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15422782357505
+    m_Localized: When you pick up an item, you can use it based on the hand you're
+      holding it in. To place an item in your inventory, open the full character
+      stats window and select Inventory. Then, drag the item from your hand slot
+      to the general slot. To remove an item from your inventory, drag it from the
+      general slot to the desired hand slot.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

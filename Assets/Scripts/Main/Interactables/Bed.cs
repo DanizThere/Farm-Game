@@ -2,23 +2,19 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class Bed : DefaultSelectable, ISlappable
+public class Bed : MonoBehaviour, IInteractable
 {
-
-    [SerializeField] private Transform _cameraSleepPosition;
     [SerializeField] private AudioSource _audioSource;
     private CameraHandler _cameraHandler;
-    private BedUI _bedUI;
+    private BedView _bedUI;
     private TimeManager _timeManager;
 
-    protected override void SLStart()
+    private void Start()
     {
-        base.SLStart();
         _timeManager = ServiceLocator.Instance.GetService<TimeManager>() ??
             throw new NullReferenceException($"{nameof(TimeManager)} doens't exist");
         _cameraHandler = ServiceLocator.Instance.GetService<CameraHandler>();
     }
-
 
     public void SkipHours(float hours)
     {
@@ -38,7 +34,7 @@ public class Bed : DefaultSelectable, ISlappable
         _audioSource.Play();
         var viewController = ServiceLocator.Instance.GetService<ViewController>();
 
-        var prefab = viewController.Get<BedUI>();
+        var prefab = viewController.Get<BedView>();
         var go = Instantiate(prefab, viewController.Canvas2D.transform);
         _bedUI = go;
         _bedUI.Setup(this);
@@ -49,9 +45,6 @@ public class Bed : DefaultSelectable, ISlappable
 
     private IEnumerator Sleep(float hours)
     {
-        _cameraHandler.CameraHolder.SetTarget(_cameraSleepPosition);
-        _cameraHandler.Camera.transform.rotation = _cameraSleepPosition.rotation;
-
         var expectedTime = _timeManager.CurrentTime.AddHours(hours);
         _timeManager.SpeedUp();
 
@@ -67,9 +60,14 @@ public class Bed : DefaultSelectable, ISlappable
         _cameraHandler.CameraHolder.ResetTarget();
     }
 
-    public void Slap()
+    public void OnInteract()
     {
         ServiceLocator.Instance.GetService<GameStateMachine>().SetState<UIGameState>();
         Show();
+    }
+
+    public bool CanInteract()
+    {
+        return true;
     }
 }

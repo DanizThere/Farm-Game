@@ -635,6 +635,30 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7913065738694179040, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
+      propertyPath: m_AABB.m_Center.x
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913065738694179040, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
+      propertyPath: m_AABB.m_Center.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913065738694179040, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
+      propertyPath: m_AABB.m_Center.z
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913065738694179040, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
+      propertyPath: m_AABB.m_Extent.x
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913065738694179040, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
+      propertyPath: m_AABB.m_Extent.y
+      value: NaN
+      objectReference: {fileID: 0}
+    - target: {fileID: 7913065738694179040, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
+      propertyPath: m_AABB.m_Extent.z
+      value: NaN
+      objectReference: {fileID: 0}
     - target: {fileID: 8246725661095727968, guid: ef0ea0e6385391e44b59c142a944cdae, type: 3}
       propertyPath: m_Name
       value: PotatoModel

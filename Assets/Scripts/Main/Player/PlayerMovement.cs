@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem.XR;
 
 [RequireComponent(typeof(CharacterController))]
-public class PlayerMovement : MonoBehaviour, IPauseable, IMovement
+public class PlayerMovement : MonoBehaviour, IPauseable
 {
     public Transform Body => _body;
     public Transform Model => _model;
@@ -132,7 +132,7 @@ public class PlayerMovement : MonoBehaviour, IPauseable, IMovement
 
         if (_isGrounded && _characterController.velocity.magnitude > .1f)
         {
-            _footstepTimer += Time.deltaTime * _speed / _moveSpeed;
+            _footstepTimer += Time.deltaTime * (1 + _currentSpeed / _runSpeed);
             return;
         }
 
@@ -204,7 +204,10 @@ public class PlayerMovement : MonoBehaviour, IPauseable, IMovement
         var newPosition = _body.position + delta;
 
         _moveBool = _characterController.velocity.magnitude > .1f;
-        _modelAnimator.SetBool("Move", _moveBool);
+        if (_modelAnimator != null)
+        {
+            _modelAnimator.SetBool("Move", _moveBool);
+        }
         foreach (var hand in _hands)
         {
             hand.GetComponentInChildren<ItemBobbing>().EnableBobbing = _moveBool;
@@ -233,7 +236,10 @@ public class PlayerMovement : MonoBehaviour, IPauseable, IMovement
         if (_characterController.isGrounded)
         {
             _velocity.y = Mathf.Sqrt(_jumpForce * -1f * -_gravityForce * TimeScale);
-            _modelAnimator.SetTrigger("Jump");
+            if (_modelAnimator != null)
+            {
+                _modelAnimator.SetTrigger("Jump");
+            }
             _audioSource.PlayOneShot(_jumpSound);
         }
     }

@@ -4,17 +4,22 @@ using UnityEngine;
 
 public abstract class ToolItemObject : ItemObject
 {
-    public List<ItemObjectEffortData> Efforts = new();
     public Observable<GameObject> CurrentModel { get; private set; }
     [SerializeField] private GameObject[] _itemModels;
     [SerializeField] protected Animator _animator;
-    [SerializeField] private bool _isDurable = true;
+    private bool _isDurable;
     private float _durability;
     private float _maxDurability = 15;
 
-    private void Awake()
+    protected override void OnStart()
     {
+        base.OnStart();
         CurrentModel = new(_itemModels[0]);
+        if(_item is ToolItem tool)
+        {
+            _isDurable = tool.IsDurable;
+            _maxDurability = tool.MaxDurability;
+        }
         _durability = _maxDurability;
     }
 

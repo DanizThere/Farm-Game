@@ -18,10 +18,5 @@ public class BucketWaterbox : MonoBehaviour
     private void OnTriggerStay(Collider other)
     {
         if (!_isUsed) return;
-
-        if(other.transform.TryGetComponent<Dirt>(out var dirt))
-        {
-            dirt.TryEffort(_bucket);
-        }
     }
 }

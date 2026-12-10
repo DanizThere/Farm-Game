@@ -53,7 +53,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTexture:
-        m_Texture: {fileID: 2800000, guid: 1468d04030bd84e49804edbf820cfcfb, type: 3}
+        m_Texture: {fileID: 2800000, guid: 138412bac1a4b174ea7769a2c429dd0f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -120,7 +120,7 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _WindHeight: -0.1
+    - _WindHeight: -0
     - _WindIntensity: 0.1
     - _WindNoiseSpeed: 1
     - _WorkflowMode: 1

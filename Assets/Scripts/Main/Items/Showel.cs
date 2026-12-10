@@ -5,10 +5,9 @@ using UnityEngine;
 
 public class Showel : ToolItemObject
 {
-
-    protected override void SLStart()
+    protected override void OnStart()
     {
-        base.SLStart();
+        base.OnStart();
         _inventory = ServiceLocator.Instance.GetService<InventoryController>().Inventory ??
             throw new System.NullReferenceException($"{nameof(InventoryController)} doesn't exist");
 
@@ -19,7 +18,6 @@ public class Showel : ToolItemObject
             {
                 place.DisableGrid();
             }
-
         };
     }
 
@@ -36,21 +34,6 @@ public class Showel : ToolItemObject
         {
             place.EnableGrid();
         }
-    }
-
-    public override void OnThrow()
-    {
-        base.OnThrow();
-    }
-
-    public override void ShowItem()
-    {
-        base.ShowItem();
-    }
-
-    public override void StopUse()
-    {
-        base.StopUse();
     }
 
     public override void Use()

@@ -6,7 +6,6 @@ using UnityEngine;
 public class DialogueNodeGroup : ScriptableObject
 {
     public string Id;
-    public EntityType EntityType = EntityType.Default;
     public List<DialogueNode> Nodes = new();
     public List<DialogueOption> Options = new();
 

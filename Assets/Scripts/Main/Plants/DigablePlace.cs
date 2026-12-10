@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class DigablePlace : MonoBehaviour
 {
-    public DirtType DirtType;
     [SerializeField] private float _radius = 10f;
     [SerializeField] private GameObject _plane;
     [SerializeField] private Renderer _renderer;
@@ -21,13 +20,6 @@ public class DigablePlace : MonoBehaviour
         {
             _material = _renderer.material;
         }
-
-        var celling = new Vector3
-        {
-            x = Mathf.RoundToInt(transform.position.x),
-            y = transform.position.y,
-            z = Mathf.RoundToInt(transform.position.z)
-        };
 
         _material.SetVector("_Center", transform.position);
         _material.SetFloat("_Radius", _radius);

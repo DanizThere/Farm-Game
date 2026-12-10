@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CartScene.unity
     guid: 9b29b874829b917488e3ea85240a9fb0
+  - enabled: 1
+    path: Assets/Scenes/CaveScene.unity
+    guid: db77d60ebbdfdf14c90b429641ddd284
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: ea5f74081acc6ad4991804bf2ebd1812, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

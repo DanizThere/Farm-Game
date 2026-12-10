@@ -6,7 +6,7 @@ using System.Linq;
 using UnityEngine;
 
 [RequireComponent(typeof(Inventory))]
-public class Chest : SLMonoBehaviour, ISlappable, ISaveableObject
+public class Chest : SLMonoBehaviour, IInteractable, ISaveableObject
 {
     public Vector3Serialize Position => transform.position.ToSerializable();
     public QuaternionSerialize Rotation => transform.rotation.ToSerialize();
@@ -14,13 +14,13 @@ public class Chest : SLMonoBehaviour, ISlappable, ISaveableObject
     public string TypeTag => "Chest";
     public string ExtraData { get => JsonConvert.SerializeObject(GetSlotsSerializable()); }
 
-    [SerializeField] private string _id;
+    [SerializeField] private string _id = Guid.NewGuid().ToString();
     [SerializeField] private AudioSource _audioSource;
     private Inventory _chestInventory;
     private ViewController _viewController;
 
-    private ChestUI _chestUI;
-    private InventoryUI _inventoryUI;
+    private ChestView _chestUI;
+    private InventoryView _inventoryUI;
 
     private void Awake()
     {
@@ -65,22 +65,6 @@ public class Chest : SLMonoBehaviour, ISlappable, ISaveableObject
         return slots;
     }
 
-    public void Slap()
-    {
-        var goChest = Instantiate(_viewController.Get<ChestUI>(), _viewController.Canvas2D.transform);
-        var goInventory = Instantiate(_viewController.Get<InventoryUI>(), _viewController.Canvas2D.transform);
-
-        _chestUI = goChest;
-        _chestUI.Init(_chestInventory);
-        _chestUI.OnClose += Close;
-
-        _audioSource.Play();
-
-        _inventoryUI = goInventory;
-
-        ServiceLocator.Instance.GetService<InventoryController>().OpenChest(_chestUI, _inventoryUI);
-    }
-
     private void Close()
     {
         if(_inventoryUI != null && _inventoryUI.gameObject != null)
@@ -106,5 +90,26 @@ public class Chest : SLMonoBehaviour, ISlappable, ISaveableObject
 
             print($"Item with id {item.Id} not found, skipped...");
         }
+    }
+
+    public void OnInteract()
+    {
+        var goChest = Instantiate(_viewController.Get<ChestView>(), _viewController.Canvas2D.transform);
+        var goInventory = Instantiate(_viewController.Get<InventoryView>(), _viewController.Canvas2D.transform);
+
+        _chestUI = goChest;
+        _chestUI.Init(_chestInventory);
+        _chestUI.OnClose += Close;
+
+        _audioSource.Play();
+
+        _inventoryUI = goInventory;
+
+        ServiceLocator.Instance.GetService<InventoryController>().OpenChest(_chestUI, _inventoryUI);
+    }
+
+    public bool CanInteract()
+    {
+        return true;
     }
 }

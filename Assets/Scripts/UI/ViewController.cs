@@ -48,7 +48,7 @@ public class ViewController : MonoBehaviour, IService
 
     public void ClearCurrentView()
     {
-        _currentView.Hide();
+        _currentView?.Hide();
         Destroy(_currentView.gameObject);
         _currentView = null;
     }

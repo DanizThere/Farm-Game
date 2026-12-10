@@ -18,6 +18,15 @@ public static class NavmeshExtension
         }
     }
 
+    public static void SetDirectionSafe(this NavMeshAgent agent, Vector3 target, float maxDistance = 5f)
+    {
+        if (target == null) return;
+        if (NavMesh.SamplePosition(target, out var hit, maxDistance, NavMesh.AllAreas))
+        {
+            agent.SetDestination(hit.position);
+        }
+    }
+
     public static void SetDestinationRandomly(this NavMeshAgent agent, float radius = 5f, int tries = 30)
     {
         for (int i = 0; i < tries; i++)

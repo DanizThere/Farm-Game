@@ -86,7 +86,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TerrainColor:
-        m_Texture: {fileID: 8400000, guid: 942c9ec2872a6a1439f6cf5715abb1d4, type: 2}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _WindTexture:
@@ -126,7 +126,7 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _HeightBlend: 0.45
+    - _HeightBlend: 5
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -154,10 +154,10 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FarColor: {r: 0.13322175, g: 0.3056603, b: 0.23560713, a: 1}
-    - _MainColor: {r: 0.2635172, g: 0.6377357, b: 0.38936064, a: 1}
+    - _MainColor: {r: 0.063446045, g: 0.5018867, b: 0.20759088, a: 1}
     - _NearFarRange: {r: 10.5, g: 16, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _WindDirection: {r: 0.5, g: 0, b: 0, a: 0}
+    - _WindDirection: {r: 0.2, g: 0, b: 0, a: 0}
     - _WindNoise: {r: 10, g: 10, b: 0, a: 0}
     - _WindNoiseContrast: {r: 0.2, g: 0.1, b: 0, a: 0}
   m_BuildTextureStacks: []

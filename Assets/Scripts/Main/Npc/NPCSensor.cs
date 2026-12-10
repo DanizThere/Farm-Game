@@ -51,7 +51,6 @@ public class NPCSensor : MonoBehaviour
         foreach(var npc in allNpc)
         {
             if (npc == _npc) continue;
-            if (_npc.Character.RelationshipExist(npc.Character.Id, out var level) && level < -3) continue;
 
             nearNpc = npc;
             break;
