@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.AI.Navigation.LowLevel;
 using UnityEngine;
+using UnityEngine.Localization.SmartFormat;
 
 public class DialogueHandler : SLMonoBehaviour
 {
@@ -59,7 +60,7 @@ public class DialogueHandler : SLMonoBehaviour
         }
     }
 
-    public void StartDialogueWithOptions(DialogueOption[] options)
+    public void StartDialogueWithOptions(List<DialogueOption> options)
     {
         var start = GetNode(NodeType.Start);
         if (start == null)
@@ -91,6 +92,17 @@ public class DialogueHandler : SLMonoBehaviour
         }
 
         _dialogueSystem.StartDialogue(start);
+    }
+
+    public void StartDialogue(DialogueNodeGroup node)
+    {
+        if (node == null)
+        {
+            print("no node");
+            return;
+        }
+
+        _dialogueSystem.StartDialogue(node);
     }
 
     public void RotateToAnother(Vector3 position)

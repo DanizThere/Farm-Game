@@ -10,7 +10,7 @@ public class PlantStageConfig : ScriptableObject
     public float HealthDecayValue = 10f;
     public float ImmunityDecayValue = 10f;
 
-    public DialogueOption[] Options;
+    public List<DialogueOption> Options = new();
 
     public List<OnChangeStageEvent> OnChangeEvents = new();
 }

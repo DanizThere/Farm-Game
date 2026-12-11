@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 5d2ae82fe7321ef4faa3b29453c02634, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 8578535110333956181
   m_TableData:
   - m_Id: 3366649774080
     m_Localized: Hello! How can I help you?
@@ -30,6 +31,22 @@ MonoBehaviour:
     m_Localized: Oh, I feel good, thanks for the excitement.
     m_Metadata:
       m_Items: []
+  - m_Id: 6510771499876352
+    m_Localized: Yeah, I wouldn't mind {item-name} right now. {item-count} of stuff.
+      I'll wait until {deadline}!
+    m_Metadata:
+      m_Items:
+      - rid: 8578535110333956181
+  - m_Id: 6526549511028736
+    m_Localized: Thank you very much :3
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8578535110333956181
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 6510771499876352

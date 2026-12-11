@@ -30,5 +30,5 @@ public class Recipe : ScriptableObject
 public class RecipePart
 {
     public Item Item;
-    public float Count;
+    public int Count;
 }

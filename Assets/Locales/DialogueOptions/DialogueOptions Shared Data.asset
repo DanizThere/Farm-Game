@@ -39,6 +39,14 @@ MonoBehaviour:
     m_Key: AnyNews
     m_Metadata:
       m_Items: []
+  - m_Id: 6511856650207232
+    m_Key: NeedSomething
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6529301658124288
+    m_Key: AboutRequest
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

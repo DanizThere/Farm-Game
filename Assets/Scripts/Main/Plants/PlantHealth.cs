@@ -114,6 +114,12 @@ public class PlantHealth : MonoBehaviour
         }
     }
 
+    public void Kill()
+    {
+        Health = 0;
+        OnDeath?.Invoke();
+    }
+
     public void ModifyImmunity(float value)
     {
         Immunity = Mathf.Clamp(Immunity + value, 0, MaxImmunity);

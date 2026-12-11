@@ -16,7 +16,13 @@ public class Dirt : MonoBehaviour
 
     private void OnDestroy()
     {
-        _timeManager.OnChangeStage -= OnChangeStage;
+        //_timeManager.OnChangeStage -= OnChangeStage;
+    }
+
+    private void Start()
+    {
+        _timeManager = ServiceLocator.Instance.GetService<TimeManager>();
+        _timeManager.OnChangeStage += OnChangeStage;
     }
 
     public void InitializePosition(int x, int y, float yPos, TimeManager timeManager)
@@ -25,8 +31,6 @@ public class Dirt : MonoBehaviour
         transform.position = new Vector3(x, yPos, y);
 
         _meshIndex = _mesh.sharedMesh.GetBlendShapeIndex("Digged");
-        _timeManager = timeManager;
-        _timeManager.OnChangeStage += OnChangeStage;
     }
 
     public void InstantiatePlant(Plant plant, System.Action onSuccess = null, Heritables heritables = null)
@@ -36,15 +40,14 @@ public class Dirt : MonoBehaviour
 
         var go = Instantiate(plant);
         _currentPlant = go;
+        _currentPlant.Init(_plantTransform.position);
+        _currentPlant.OnDeath += DestroyPlant;
 
         if (heritables != null)
         {
             _currentPlant.Health.MaxHealth = heritables.MaxHealth;
             _currentPlant.Health.MaxImmunity = heritables.MaxImmunity;
         }
-
-        _currentPlant.Init(_plantTransform.position);
-        _currentPlant.OnDeath += DestroyPlant;
 
         _mesh.SetBlendShapeWeight(_meshIndex, 0);
 

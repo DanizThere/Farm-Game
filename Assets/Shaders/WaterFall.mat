@@ -11,15 +11,18 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: bff18424a8b7b5c41a8f1a3966688edb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: 3001
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Transparent
   disabledShaderPasses:
   - MOTIONVECTORS
+  - DepthOnly
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -83,55 +86,59 @@ Material:
     m_Ints: []
     m_Floats:
     - _AddPrecomputedVelocity: 0
-    - _Alpha: 0.6
+    - _Alpha: 0.9
     - _AlphaClip: 0
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
+    - _CastShadows: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
-    - _DstBlend: 0
-    - _DstBlendAlpha: 0
+    - _DstBlend: 10
+    - _DstBlendAlpha: 10
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _IntersectionDepth: 2
+    - _GradientScale: 10
+    - _IntersectionDepth: 0
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueControl: 0
     - _QueueOffset: 1
     - _ReceiveShadows: 1
-    - _RippleDensity: 0.38
-    - _RippleSlimness: 5
-    - _RippleSpeed: 8
+    - _RippleDensity: 21.59
+    - _RippleSlimness: 5.26
+    - _RippleSpeed: 0.5
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
-    - _SrcBlend: 1
+    - _SrcBlend: 5
     - _SrcBlendAlpha: 1
-    - _Surface: 0
+    - _Surface: 1
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
-    - _ZWrite: 1
+    - _ZTest: 4
+    - _ZWrite: 0
+    - _ZWriteControl: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _BorderColor: {r: 0.2192808, g: 0.9587459, b: 1.335849, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _DeformDirection: {r: 0.3, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _FarColor: {r: 0.2243859, g: 0.39862272, b: 0.6226415, a: 1}
-    - _GroundColor: {r: 0.41072977, g: 0.7055704, b: 0.7584905, a: 1}
+    - _FarColor: {r: 0.6156863, g: 0.78117967, b: 0.87058824, a: 1}
+    - _GroundColor: {r: 0.42352942, g: 0.731078, b: 0.827451, a: 1}
     - _NearFarRange: {r: 15, g: 5, b: 0, a: 0}
     - _RippleColor: {r: 0.5566037, g: 0.8979484, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _WindDirection: {r: 10, g: 0, b: 0, a: 0}
+    - _WindDirection: {r: 0.3, g: 0, b: 0, a: 0}
     - _WindTiling: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -1067,7 +1067,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GUIOptionController
   _options:
   - {fileID: 4797490991660620648}
-  - {fileID: 1784707434480798180}
+  - {fileID: 0}
   - {fileID: 3398083951858065862}
 --- !u!1 &3348758865956459476
 GameObject:
@@ -1995,7 +1995,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MaskImage
   m_Material: {fileID: 2100000, guid: 931c373aad51b6047ba981cf4feaa754, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -2383,9 +2383,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Inventory
-
-    2'
+  m_text: Quests
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2859,9 +2857,9 @@ GameObject:
   - component: {fileID: 5168207353326788266}
   - component: {fileID: 3685161488361471453}
   - component: {fileID: 4846521734975169691}
-  - component: {fileID: 1784707434480798180}
+  - component: {fileID: 1700892438472671007}
   m_Layer: 0
-  m_Name: Inventory (1)
+  m_Name: Quests
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2969,7 +2967,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &1784707434480798180
+--- !u!114 &1700892438472671007
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2978,9 +2976,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8062339084397799422}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bc9e15d248927e40855b34a0dc960cd, type: 3}
+  m_Script: {fileID: 11500000, guid: 74029148366233b4e90fe3fa38afbec4, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryGUIOption
+  m_EditorClassIdentifier: Assembly-CSharp::QuestsGUIOption
   _selectScale: {x: 1.2, y: 1.2, z: 1.2}
   _button: {fileID: 4846521734975169691}
 --- !u!1 &8318982245587075733

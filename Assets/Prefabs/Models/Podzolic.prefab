@@ -163,7 +163,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6078831298142641079}
   - component: {fileID: 687477254797734847}
-  - component: {fileID: 958491050853437621}
   - component: {fileID: 1483202420146913624}
   - component: {fileID: 7312256769045219759}
   m_Layer: 0
@@ -205,24 +204,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dirt
   _mesh: {fileID: 281248064379987631}
-  _plantType: 1
   _plantTransform: {fileID: 2279342139665445538}
   _digParticles: {fileID: 710382088300590903}
-  _audioSource: {fileID: 7312256769045219759}
-  _digSound: {fileID: 8300000, guid: 0c1dc48f6a28d3c4aba33d2ebd38a11e, type: 3}
-  _plantSound: {fileID: 8300000, guid: 0715d0a5f84865b4b8645cfd160294f2, type: 3}
---- !u!114 &958491050853437621
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6729362735190385654}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a73123767baafd4f9b81daa47b17ae6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DefaultSelectable
 --- !u!65 &1483202420146913624
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -3,47 +3,41 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Localization.SmartFormat.PersistentVariables;
 using Random = UnityEngine.Random;
 
 [RequireComponent(typeof(PlantHealth))]
-[RequireComponent(typeof(PlantEmotions))]
-[RequireComponent(typeof(PlantsAnimator))]
 [RequireComponent(typeof(PlantsRagdoll))]
-[RequireComponent(typeof(PlantSensor))]
+[RequireComponent(typeof(PlantQuestGiver))]
 public class Plant : NPC
 {
     public string PlantId;
     public bool IsSleeping = false;
     public System.Action OnDeath = delegate { };
-    public float Progress => _stageProgress / _currentConfig.Duration;
     public PlantStageConfig CurrentConfig => _currentConfig;
     public PlantHealth Health => _plantHealth;
-    public PlantsAnimator Animator => _plantAnimator;
     public PlantsRagdoll Ragdoll => _plantsRagdoll;
-    public PlantEmotions Emotion => _plantEmotions;
-    public PlantSensor PlantSensor => _plantSensor;
 
     [SerializeField] private List<PlantStageConfig> _stageConfigs = new();
     [SerializeField] private Seed _prefab;
     [SerializeField] private Fetus _fetus;
 
+    [Header("Options")]
+    [SerializeField] private DialogueOption _needSomethingOption;
+    [SerializeField] private DialogueOption _tryTurnInFromNpcOption;
+    private PlantQuestGiver _plantQuestGiver;
+
     [SerializeField] private DayStage _growStage = DayStage.Night;
-    [SerializeField] private float _mutliplyingChance = .5f; 
     [SerializeField] private bool _isTick;
     private Vector3 _homePosition;
 
 
     private PlantHealth _plantHealth;
-    private PlantEmotions _plantEmotions;
-    private PlantsAnimator _plantAnimator;
     private PlantsRagdoll _plantsRagdoll;
-    private PlantSensor _plantSensor;
     private PlantStageConfig _currentConfig;
 
     private float _stageProgress;
-    private Coroutine _slapCoroutine;
 
-    private bool _isViolatedDeath;
 
     private void Update()
     {
@@ -68,19 +62,15 @@ public class Plant : NPC
     {
         var value = Time.deltaTime * Random.value * 10;
         _plantHealth.Tick(value, _currentConfig);
-        _plantEmotions.Tick(value, _plantHealth);
     }
 
     public void Init(Vector3 homePosition)
     {
         _plantHealth = GetComponent<PlantHealth>();
-        _plantEmotions = GetComponent<PlantEmotions>();
-        _plantAnimator = GetComponent<PlantsAnimator>();
         _plantsRagdoll = GetComponent<PlantsRagdoll>();
-        _plantSensor = GetComponent<PlantSensor>();
+        _plantQuestGiver = GetComponent<PlantQuestGiver>();
 
         _plantsRagdoll.Initialize(this);
-        _plantSensor.Initialize(this);
 
         if (_currentConfig == null)
         {
@@ -108,13 +98,50 @@ public class Plant : NPC
     public override void StartDialogue(Vector3 position)
     {
         _sensor.DialogueHandler.RotateToAnother(position);
-        _sensor.DialogueHandler.StartDialogueWithOptions(_currentConfig.Options);
+
+        var options = new List<DialogueOption>();
+
+        if (_plantQuestGiver.QuestIsReadyToTurn())
+        {
+            var inline = new InlineDialogueEvent();
+            inline.OnInvoke += _plantQuestGiver.SubmitQuest;
+
+            _tryTurnInFromNpcOption.NextNode.Nodes[^1].OnEndEvent.Add(inline);
+            options.Add(_tryTurnInFromNpcOption);
+        }
+
+        if (_plantQuestGiver.QuestNotPicked(out var range, out var randomAmount))
+        {
+            var nodes = _needSomethingOption.NextNode;
+            foreach(var node in nodes.Nodes)
+            {
+                if (node.TextKey.ContainsKey("deadline"))
+                {
+                    var itemNameVariable = node.TextKey["item-name"] as StringVariable;
+                    var itemCountVariable = node.TextKey["item-count"] as IntVariable;
+                    var deadlineVariable = node.TextKey["deadline"] as StringVariable;
+                    itemNameVariable.Value = range.ObjectiveId;
+                    itemCountVariable.Value = randomAmount;
+                    deadlineVariable.Value = DayStage.Evening.ToString();
+
+                    var inlineEvent = new InlineDialogueEvent();
+                    inlineEvent.OnInvoke += _plantQuestGiver.GiveQuest;
+
+                    node.OnEndEvent.Add(inlineEvent);
+                }
+            }
+            options.Add(_needSomethingOption);
+        }
+
+        options.AddRange(_currentConfig.Options);
+
+        _sensor.DialogueHandler.StartDialogueWithOptions(options);
     }
 
     public void Kill()
     {
-        _isViolatedDeath = true;
-        _plantHealth.ModifyHealth(-100);
+        _plantHealth.Kill();
+        SetStage(PlantStage.Dead);
     }
 
     public void ApplyDamage(float damage)
@@ -164,45 +191,47 @@ public class Plant : NPC
         HandleStageChange();
     }
 
+    public void SetStage(PlantStage plantStage)
+    {
+        var requiredStage = _stageConfigs.FirstOrDefault(x => x.Stage == plantStage);
+        if(requiredStage == null)
+        {
+            print($"{plantStage} is null");
+            return;
+        }
+
+        _currentConfig = requiredStage;
+        _stageProgress = 0f;
+
+        HandleStageChange();
+    }
+
+    public void StartDecay()
+    {
+        StartCoroutine(DecayEnumerator());
+    }
+
     private void HandleDeath()
     {
         _timeManager.OnDayChange -= Grow;
-
-        if (_isViolatedDeath)
-        {
-            _plantSensor.SignalizeOnViolatedDeath();
-        }
-        else
-        {
-            _plantSensor.SignalizeOnPhysicDeath();
-        }
-
         _plantsRagdoll.EnableRagdoll();
-        _plantAnimator.DisableAnimator();
 
-        var chanceValue = Random.value <= _mutliplyingChance ? 2 : 1;
+        var position = transform.position + Random.insideUnitSphere;
+        position.y = _homePosition.y + .1f;
 
-        for(int i = 0; i < chanceValue; i++)
+        var instance = Instantiate(_prefab, position, Quaternion.identity);
+
+        var rb = instance.GetComponent<Rigidbody>();
+        rb.useGravity = false;
+        rb.isKinematic = true;
+
+        instance.InstanceId = Guid.NewGuid().ToString();
+        instance.Heritables = new Heritables
         {
-            var position = transform.position + Random.insideUnitSphere;
-            position.y = _homePosition.y + .1f;
-
-            var instance = Instantiate(_prefab, position, Quaternion.identity);
-
-            var rb = instance.GetComponent<Rigidbody>();
-            rb.useGravity = false;
-            rb.isKinematic = true;
-
-            instance.InstanceId = Guid.NewGuid().ToString();
-            instance.Heritables = new Heritables
-            {
-                MaxImmunity = _plantHealth.MaxImmunity,
-                MaxHealth = _plantHealth.MaxHealth,
-            };
-            instance.transform.position = position;
-        }
-
-        StartCoroutine(DecayEnumerator());
+            MaxImmunity = _plantHealth.MaxImmunity,
+            MaxHealth = _plantHealth.MaxHealth,
+        };
+        instance.transform.position = position;
     }
 
     private void HandleStageChange()
@@ -211,19 +240,6 @@ public class Plant : NPC
         {
             e.Invoke(this);
         }
-    }
-
-    private IEnumerator SlapEnumerator()
-    {
-        _plantsRagdoll.EnableRagdoll();
-        _plantAnimator.DisableAnimator();
-
-        if (!_plantHealth.IsAlive) yield break;
-
-        yield return new WaitForSeconds(.3f);
-
-        _plantsRagdoll.DisableRagdoll();
-        _plantAnimator.EnableAnimator();
     }
 
     private IEnumerator DecayEnumerator()

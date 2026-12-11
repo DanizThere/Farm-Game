@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class DirtController : MonoBehaviour
 {
     [SerializeField] private Transform _parent;
-    [SerializeField] private List<DirtVariable> _dirtVariable = new();
+    [SerializeField] private Dirt _dirtPrefab;
 
     [SerializeField] private int _maxWidth;
     [SerializeField] private int _maxLength;
@@ -27,14 +28,14 @@ public class DirtController : MonoBehaviour
         {
             for(int j = -maxLength; j < maxLength; j++)
             {
-                var inArea = places.FirstOrDefault(x => x.CanDig(new Vector3(i, 0, j)));
+                var inArea = places.FirstOrDefault(x => x.CanDig(new Vector3(i, x.transform.position.y, j)));
                 if (!inArea) continue;
 
-                var dirt = GetRandomDirt();
+                var dirt = _dirtPrefab;
 
                 var dirtGO = Instantiate(dirt);
                 dirtGO.InitializePosition(i, j, inArea.transform.position.y, timeManager);
-                dirtGO.transform.SetParent(_parent);
+                //dirtGO.transform.SetParent(_parent);
 
                 _dirt.Add(dirtGO);
                 dirtGO.gameObject.SetActive(false);
@@ -79,33 +80,4 @@ public class DirtController : MonoBehaviour
     {
         CreateDirt(_maxWidth, _maxLength);
     }
-
-    private Dirt GetRandomDirt()
-    {
-        Dirt finalDirt = _dirtVariable[0].Dirt;
-
-        var sum = _dirtVariable.Sum(x => x.Rate);
-        var value = Random.Range(0, sum);
-
-        var rate = 0f;
-        foreach(var dirt in _dirtVariable)
-        {
-            if(value > rate)
-            {
-                rate += dirt.Rate;
-                finalDirt = dirt.Dirt;
-            }
-        }
-
-        return finalDirt;
-    }
-
-}
-
-[System.Serializable]
-public class DirtVariable
-{
-    public Dirt Dirt;
-    [Range(.1f, 1f)]
-    public float Rate = .1f;
 }

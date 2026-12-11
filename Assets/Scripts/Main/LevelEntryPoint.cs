@@ -15,7 +15,10 @@ public class LevelEntryPoint : AbstractEntryPoint
         ServiceLocator.Instance.GetService<GameStateMachine>().InitializeStates();
         if(_toggleToDependingMusic) ServiceLocator.Instance.GetService<MusicManager>().ToggleMusic();
 
-        _dirtController?.Generate();
+        if (_dirtController)
+        {
+            _dirtController.Generate();
+        }
         _saveHandler?.Initialize(_playerInitializer);
         ServiceLocator.Instance.GetService<ViewController>().Initialize();
 

@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: ru
   m_SharedData: {fileID: 11400000, guid: 5d2ae82fe7321ef4faa3b29453c02634, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 8578535110333956182
   m_TableData:
   - m_Id: 3366649774080
     m_Localized: "\u041F\u0440\u0438\u0432\u0435\u0442! \u0427\u0435\u043C \u043C\u043E\u0433\u0443
@@ -34,6 +35,25 @@ MonoBehaviour:
       \u0437\u0430 \u0432\u043E\u043B\u043D\u0435\u043D\u0438\u0435"
     m_Metadata:
       m_Items: []
+  - m_Id: 6510771499876352
+    m_Localized: "\u0414\u0430, \u044F \u0431\u044B \u0441\u0435\u0439\u0447\u0430\u0441
+      \u0431\u044B\u043B\u0430 \u0431\u044B \u043D\u0435 \u043F\u0440\u043E\u0442\u0438\u0432
+      {item-name}. \u0428\u0442\u0443\u0447\u0435\u043A \u0442\u0430\u043A {item-count}.
+      \u0411\u0443\u0434\u0443 \u0436\u0434\u0430\u0442\u044C \u0434\u043E {deadline}! "
+    m_Metadata:
+      m_Items:
+      - rid: 8578535110333956182
+  - m_Id: 6526549511028736
+    m_Localized: "\u0421\u043F\u0430\u0441\u0438\u0431\u043E\u0447\u043A\u0438 \u0431\u043E\u043B\u044C\u0448\u043E\u0435
+      :3"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8578535110333956182
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 6510771499876352

@@ -4,6 +4,10 @@ using UnityEngine;
 [RequireComponent(typeof(InUpdateFollower))]
 public class HandController : MonoBehaviour
 {
+    public Action OnPickup = delegate { };
+    public Action OnHide = delegate { };
+    public Action OnThrow = delegate { };
+
     public Vector3 DefaultModelPosition {  get; private set; }
     public Transform ModelTransform => _modelTransform;
     public Quaternion DefaultRotation => _defaultRotation;
@@ -119,13 +123,20 @@ public class HandController : MonoBehaviour
         
         //TODO: add instanceId to slot;
         if(fromWorld) GetComponent<HandSlot>().SetItem(_currentItemObject.Item, item.InstanceId);
-        else _audioSource.PlayOneShot(_hideSound);
+        else
+        {
+            _audioSource.PlayOneShot(_hideSound);
+            OnPickup?.Invoke();
+        }
+
+
     }
 
     public void ClearItem()
     {
         _audioSource.PlayOneShot(_hideSound);
         GetComponent<HandSlot>().ClearItem();
+        OnHide?.Invoke();
     }
 
     public void DeleteItem()
@@ -215,8 +226,10 @@ public class HandController : MonoBehaviour
 
     private void TryInteract(RaycastHit hit)
     {
-        if(hit.transform.TryGetComponent<IInteractable>(out var interactable))
+        IInteractable interactable;
+        if (hit.transform.TryGetComponent<IInteractable>(out interactable))
         {
+
             if (interactable.CanInteract())
             {
                 interactable.OnInteract();
@@ -224,6 +237,17 @@ public class HandController : MonoBehaviour
             }
 
             //note to unactive object
+        }
+
+        if (!hit.transform.TryGetComponent<IInteractable>(out _))
+        {
+            interactable = hit.transform.GetComponentInParent<IInteractable>();
+            if(interactable == null) return;
+            if (interactable.CanInteract())
+            {
+                interactable.OnInteract();
+                return;
+            }
         }
     }
 
@@ -254,6 +278,14 @@ public class HandController : MonoBehaviour
     private bool TryGetNPC(RaycastHit hit)
     {
         if (hit.transform.TryGetComponent<NPC>(out var npc))
+        {
+            npc.StartDialogue(_player.transform.position);
+            return true;
+        }
+
+        npc = hit.transform.GetComponentInParent<NPC>();
+
+        if (npc != null)
         {
             npc.StartDialogue(_player.transform.position);
             return true;

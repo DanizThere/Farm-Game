@@ -650,7 +650,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &1127117049082591621 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8149116630654392244, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -765,7 +764,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &1519809162227196498 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7756424493015698531, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -832,7 +830,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &1959623281010470860 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7314640086900818429, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -947,7 +944,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &2780705323095596193 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2872130700342054256, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1060,7 +1056,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &2835919513214666697 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2744911675575834120, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1175,7 +1170,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &3269552485963314679 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3175917125039678522, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1290,7 +1284,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &4192471756439594722 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4944264388040722643, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1405,7 +1398,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &4326509140967031943 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4415232160216470858, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1520,7 +1512,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &6042499960753585291 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3271985154121257658, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1635,7 +1626,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!1 &6738331082131391669 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -6687716866853246332, guid: 96930e8dfac653a4db43d93161ba6022, type: 3}
@@ -1727,7 +1717,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantRagdollPart
   RagdollPart: 0
-  _hitForce: 1
 --- !u!136 &5303154856856205960
 CapsuleCollider:
   m_ObjectHideFlags: 0

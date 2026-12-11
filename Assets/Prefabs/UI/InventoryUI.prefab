@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8000595395196972335}
-  - component: {fileID: 523247090838273644}
+  - component: {fileID: 5500537047505715341}
   m_Layer: 0
   m_Name: InventoryUI
   m_TagString: Untagged
@@ -37,7 +37,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -50}
   m_SizeDelta: {x: -800, y: -300}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &523247090838273644
+--- !u!114 &5500537047505715341
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -46,9 +46,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 67467035287132513}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40cfbd3c3211b8149be7f1e094109536, type: 3}
+  m_Script: {fileID: 11500000, guid: 05725bd3af0de9b47893af7299094b99, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InventoryUI
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryView
   _panel: {fileID: 2514508589588704091}
   _weight: {fileID: 7686675836216983518}
 --- !u!1 &2514508589588704091

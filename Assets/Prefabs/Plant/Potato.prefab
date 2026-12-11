@@ -43,19 +43,16 @@ GameObject:
   - component: {fileID: 1477258032087344018}
   - component: {fileID: 5939498204018136027}
   - component: {fileID: 4951264985435300466}
-  - component: {fileID: 5609179045584130165}
-  - component: {fileID: 8840804415943116048}
   - component: {fileID: 7434882400026492494}
-  - component: {fileID: 5542653973382409444}
   - component: {fileID: 1411561981981054014}
   - component: {fileID: 4948862752648844706}
-  - component: {fileID: 3024312281313640026}
   - component: {fileID: 4392350435854241820}
   - component: {fileID: 1871120144076924396}
   - component: {fileID: 4814446037061564075}
   - component: {fileID: 5791736726029362672}
   - component: {fileID: 1879959576110021294}
   - component: {fileID: 8439700281331223954}
+  - component: {fileID: 3021638968282174868}
   m_Layer: 0
   m_Name: Potato
   m_TagString: Untagged
@@ -138,57 +135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b651cc773ed0804b8e4ee2bb89c42bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CommentaryHandler
---- !u!114 &5609179045584130165
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 796743025101866983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01bd9c04ce3c0074ba68709b17613705, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Character
-  EntityType: 2
-  _data:
-    Personality:
-      Sensevity: 0.5
-      Reactivity: 0.5
-      Activity: 0.5
-      ReactionRate: 0.5
-      EmotionalExcitability: 0.5
-    Reactions: []
-    Moods:
-    - MoodName: 
-      ValueToNegativeMood: 0
-      ValueToPositiveMood: 0
-      NegativeMood: 
-      PositiveMood: 
-  _id: d4db8801-46cc-486a-b91d-4ee6708cfae4
-  references:
-    version: 2
-    RefIds: []
---- !u!114 &8840804415943116048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 796743025101866983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe3109dee8ca6cc448ff3d657332492d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantEmotions
-  _startTransform: {fileID: 7924448735135080266}
-  _attributes:
-  - {fileID: 11400000, guid: 15a6e1cc3644b5e41b2671b1e3faae20, type: 2}
-  - {fileID: 11400000, guid: 93b2f286ebdc0bd49821e7f75e248ab4, type: 2}
-  - {fileID: 11400000, guid: af38c829b8ca114428a21eb504686a46, type: 2}
-  - {fileID: 11400000, guid: 28c1710479f26c1468d7dda34867d640, type: 2}
-  _checkHealth: {fileID: 11400000, guid: 6094fbd0d4d3ce74c94eb5ce6ec611db, type: 2}
-  _plantsRelationships: []
 --- !u!114 &7434882400026492494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,20 +150,6 @@ MonoBehaviour:
   _moveNameKey: IsMoving
   _awakeNameKey: Awake
   _animator: {fileID: 5735458808969330364}
---- !u!114 &5542653973382409444
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 796743025101866983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c435ebe43daa7f4faa4fa2e11373029, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantMover
-  _speed: 10
-  _radius: 10
 --- !u!114 &1411561981981054014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,31 +168,22 @@ MonoBehaviour:
   _idleDuration: 0
   PlantId: Potato
   IsSleeping: 0
-  _modelTransform: {fileID: 3362707973615469049}
-  _stageChangeEvents:
-  - {fileID: 11400000, guid: 80567a8cfe90bfd4e98699022a133f0b, type: 2}
-  - {fileID: 11400000, guid: 4eb03410f3838524fbc86961577cd0df, type: 2}
   _stageConfigs:
-  - {fileID: 11400000, guid: 9d135138fa3d6d947a53c29a9115902f, type: 2}
+  - {fileID: 11400000, guid: 7cce8bec667aca643b85a9c8201fb41e, type: 2}
+  - {fileID: 11400000, guid: c19b5ca81f9a25449a62d63d53a18201, type: 2}
+  - {fileID: 11400000, guid: 388d71b2850416b4f812366606db7d38, type: 2}
+  - {fileID: 11400000, guid: 0266f31fc0c2f5e4086e9bb6bd12701e, type: 2}
   - {fileID: 11400000, guid: 9acfc3ef81d5a4544b21a03afd1572ef, type: 2}
   - {fileID: 11400000, guid: 5e18a8321f70f2f4788927809fc440f6, type: 2}
   - {fileID: 11400000, guid: 9bb2f69746395a14aa818792c2b3d653, type: 2}
-  - {fileID: 11400000, guid: 7cce8bec667aca643b85a9c8201fb41e, type: 2}
-  - {fileID: 11400000, guid: 388d71b2850416b4f812366606db7d38, type: 2}
-  - {fileID: 11400000, guid: c19b5ca81f9a25449a62d63d53a18201, type: 2}
-  - {fileID: 11400000, guid: 0266f31fc0c2f5e4086e9bb6bd12701e, type: 2}
   - {fileID: 11400000, guid: 045c705ddc6c2a740ab2b307071ee3e3, type: 2}
-  _plantRaiseData: {fileID: 11400000, guid: 196a9032d4459f54795244680fa49015, type: 2}
+  - {fileID: 11400000, guid: 9d135138fa3d6d947a53c29a9115902f, type: 2}
   _prefab: {fileID: 6831098968825225629, guid: cbabafd8b0d5e624fbc13f944e074450, type: 3}
   _fetus: {fileID: 1907301081572184959, guid: be2158dfd9d2afe46b785f6e18b0986a, type: 3}
-  _onSlapSound: {fileID: 5644991101390165108}
+  _needSomethingOption: {fileID: 11400000, guid: 8e9ee1a1661b1ec43bc132ed4178c647, type: 2}
+  _tryTurnInFromNpcOption: {fileID: 11400000, guid: 69fdad82c6df06d47a9d608d255b2117, type: 2}
   _growStage: 4
-  _startStage: 0
-  _mutliplyingChance: 0.5
-  _defaultScale: 0.3
   _isTick: 1
-  _requiredStageToBehaviouring: 3
-  _dirt: {fileID: 0}
 --- !u!114 &4948862752648844706
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,20 +196,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 029686b5a6cd32f4caaf4d4aea457372, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlantsRagdoll
---- !u!114 &3024312281313640026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 796743025101866983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4b5886c7c193ef4982f12ada5fd2833, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlantSensor
-  _showSphere: 0
-  _reactRadius: 5
 --- !u!195 &4392350435854241820
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -389,6 +298,20 @@ MonoBehaviour:
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffff
+--- !u!114 &3021638968282174868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796743025101866983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a60b44409241a4448a6cd3082cb9a08b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlantQuestGiver
+  _data: {fileID: 11400000, guid: b59d513c00faa794fa312694f216e9d2, type: 2}
+  _npcId: Potato
 --- !u!1 &1772034670780950760
 GameObject:
   m_ObjectHideFlags: 0

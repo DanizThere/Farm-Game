@@ -18,13 +18,21 @@ MonoBehaviour:
     Durability: 0
     Id: df98b766-14af-4200-bb3c-40389693dac7
   - Item: {fileID: 11400000, guid: 1778aa5b430f5274a87211c9bf5c62d0, type: 2}
-    Position: {x: 0.6, y: 0.5}
-    Durability: 0
-    Id: aa897516-e328-4dfe-8948-114a2664fbfb
-  - Item: {fileID: 11400000, guid: 1778aa5b430f5274a87211c9bf5c62d0, type: 2}
     Position: {x: 0.7, y: 0.5}
     Durability: 0
     Id: 396588de-2884-4d54-ac30-17f459efda04
+  - Item: {fileID: 11400000, guid: 51b27aa1ed3148045aa51c5262c4e097, type: 2}
+    Position: {x: 0.6, y: 0.5}
+    Durability: 0
+    Id: aa897516-e328-4dfe-8948-114a2664fbfb
+  - Item: {fileID: 11400000, guid: 51b27aa1ed3148045aa51c5262c4e097, type: 2}
+    Position: {x: 0.6, y: 0.5}
+    Durability: 0
+    Id: aa897516-e328-4dfe-8948-114a2664fbfb
+  - Item: {fileID: 11400000, guid: 51b27aa1ed3148045aa51c5262c4e097, type: 2}
+    Position: {x: 0.6, y: 0.5}
+    Durability: 0
+    Id: aa897516-e328-4dfe-8948-114a2664fbfb
   Time: {fileID: 11400000, guid: 3c9d3c257ab229444a2480d55964d77e, type: 2}
   Objects: []
   Dialogues:

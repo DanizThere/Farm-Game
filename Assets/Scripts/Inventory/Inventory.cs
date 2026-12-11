@@ -111,6 +111,13 @@ public class Inventory : MonoBehaviour
         return _slots[index];
     }
 
+    public int GetItemsCount(string item)
+    {
+        var inInvSlots = _slots.Where(x => x.Item.Id == item).Count();
+        var inHandSlot = _handSlots.Where(x => x.Item.Id == item).Count();
+        return inInvSlots + inHandSlot;
+    }
+
     public List<InventorySlot> GetSlots()
     {
         return _slots;
